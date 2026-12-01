@@ -21,7 +21,8 @@
 # --- make print / print-steps / print-transfer / print-transparency
 # Brother HL-L2320D on brlaser (Brother's own driver shrinks every page ~4 %).
 # Transfer paper and transparencies go in the manual feed slot, one at a time.
+# MediaType=TRANS is dropped silently by this printer (no output, no error): THIN.
 FAB_PRINTER                 := Brother_HL-L2320D
 FAB_PRINT_TRANSFER_OPTS     := -o InputSlot=Manual -o MediaType=THICK -o Resolution=1200x600dpi -o brlaserEconomode=False
-FAB_PRINT_TRANSPARENCY_OPTS := -o InputSlot=Manual -o MediaType=TRANS -o Resolution=1200x600dpi -o brlaserEconomode=False
+FAB_PRINT_TRANSPARENCY_OPTS := -o InputSlot=Manual -o MediaType=THIN -o Resolution=1200x600dpi -o brlaserEconomode=False
 FAB_PRINT_STEPS_OPTS        := -o InputSlot=Tray1 -o MediaType=PLAIN
