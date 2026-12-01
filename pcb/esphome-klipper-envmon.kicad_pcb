@@ -96,6 +96,7 @@
 		(property "Reference" "H1"
 			(at 0 -4.15 0)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "f6aaa46f-3695-46d3-a9f3-7d572aa98f4c")
 			(effects
 				(font
@@ -1129,7 +1130,7 @@
 			(uuid "0e3c5242-2681-4713-a8d8-4be0412274b0")
 		)
 		(fp_line
-			(start -2.56 9.31)
+			(start -2.56 8.8)
 			(end -2.56 -2.41)
 			(stroke
 				(width 0.12)
@@ -1189,8 +1190,8 @@
 			(uuid "16a9535b-3bd1-4e4b-879d-d7a8fed8dd65")
 		)
 		(fp_line
-			(start 2.5 9.31)
-			(end -2.56 9.31)
+			(start 2.5 8.8)
+			(end -2.56 8.8)
 			(stroke
 				(width 0.12)
 				(type solid)
@@ -1199,8 +1200,8 @@
 			(uuid "22065f25-1da4-435f-94cf-13cb97a3a1a2")
 		)
 		(fp_line
-			(start 2.5 9.31)
-			(end 7.56 9.31)
+			(start 2.5 8.8)
+			(end 7.56 8.8)
 			(stroke
 				(width 0.12)
 				(type solid)
@@ -1239,7 +1240,7 @@
 			(uuid "317eb877-b908-4251-94dc-756a92508ae6")
 		)
 		(fp_line
-			(start 7.56 9.31)
+			(start 7.56 8.8)
 			(end 7.56 -2.41)
 			(stroke
 				(width 0.12)
@@ -1470,7 +1471,7 @@
 		(at 168.74 130 -90)
 		(descr "ESP32-C3 Super Mini, 22.52x18 mm, 2x8 pins 2.54 mm, rows 15.24 mm, soldered on pin headers; USB-C at -Y")
 		(property "Reference" "U1"
-			(at 0 -12.76 270)
+			(at 0 0 270)
 			(layer "F.SilkS")
 			(uuid "4262e5cf-5beb-4ac1-a076-0d49ea0d4bbc")
 			(effects
@@ -1528,18 +1529,8 @@
 		(path "/44777d35-39e2-5fa2-ba61-772da1858ea7")
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
-		(fp_line
-			(start -4.5 -11.26)
-			(end 4.5 -11.26)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "b57e51b8-22ea-4629-b479-6df78d9e8c6c")
-		)
 		(fp_rect
-			(start -9.12 -11.38)
+			(start -9.12 -10.9)
 			(end 9.12 11.38)
 			(stroke
 				(width 0.12)
@@ -1583,7 +1574,7 @@
 			(uuid "5b4978fa-360e-4bd5-b131-9a009454d578")
 		)
 		(fp_text user "21"
-			(at -7.62 8.12 270)
+			(at -5 10.02 270)
 			(layer "F.SilkS")
 			(uuid "b439f038-2cd9-46d4-8db5-424ab32bf46a")
 			(effects
@@ -1594,7 +1585,7 @@
 			)
 		)
 		(fp_text user "0"
-			(at 7.62 8.12 270)
+			(at 5 10.02 270)
 			(layer "F.SilkS")
 			(uuid "73beb94b-7976-440e-86b7-2d284aed8a0f")
 			(effects
@@ -1605,7 +1596,7 @@
 			)
 		)
 		(fp_text user "20"
-			(at -7.62 5.58 270)
+			(at -5 7.48 270)
 			(layer "F.SilkS")
 			(uuid "94fe792a-f138-4609-8235-44347ed163b0")
 			(effects
@@ -1616,7 +1607,7 @@
 			)
 		)
 		(fp_text user "1"
-			(at 7.62 5.58 270)
+			(at 5 7.48 270)
 			(layer "F.SilkS")
 			(uuid "6d883dc4-4d1a-470d-959e-838464e11f94")
 			(effects
@@ -1627,7 +1618,7 @@
 			)
 		)
 		(fp_text user "10"
-			(at -7.62 3.04 270)
+			(at -5 4.939999 270)
 			(layer "F.SilkS")
 			(uuid "d15bfa4f-acf4-4c2a-8b35-3e6100a629ce")
 			(effects
@@ -1638,7 +1629,7 @@
 			)
 		)
 		(fp_text user "2"
-			(at 7.62 3.04 270)
+			(at 5 4.939999 270)
 			(layer "F.SilkS")
 			(uuid "e274130a-5cb7-4672-abc1-8f52bfceeb6e")
 			(effects
@@ -1648,30 +1639,8 @@
 				)
 			)
 		)
-		(fp_text user "8"
-			(at -7.62 1.76 270)
-			(layer "F.SilkS")
-			(uuid "43f57edb-ca02-44f8-9368-33b33b805c4e")
-			(effects
-				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
-				)
-			)
-		)
-		(fp_text user "4"
-			(at 7.62 1.76 270)
-			(layer "F.SilkS")
-			(uuid "f7e5e7d2-16f4-4fc3-9c5e-c296c33340e5")
-			(effects
-				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
-				)
-			)
-		)
 		(fp_text user "9"
-			(at -7.62 0.5 270)
+			(at -5 2.4 270)
 			(layer "F.SilkS")
 			(uuid "5d086cce-6fbf-4266-a348-d2829c91e3c3")
 			(effects
@@ -1682,7 +1651,7 @@
 			)
 		)
 		(fp_text user "3"
-			(at 7.62 0.5 270)
+			(at 5 2.4 270)
 			(layer "F.SilkS")
 			(uuid "56f82416-9b2b-4398-963d-f5aab28086c9")
 			(effects
@@ -1692,8 +1661,30 @@
 				)
 			)
 		)
+		(fp_text user "8"
+			(at -5 -0.139999 270)
+			(layer "F.SilkS")
+			(uuid "43f57edb-ca02-44f8-9368-33b33b805c4e")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.12)
+				)
+			)
+		)
+		(fp_text user "4"
+			(at 5 -0.139999 270)
+			(layer "F.SilkS")
+			(uuid "f7e5e7d2-16f4-4fc3-9c5e-c296c33340e5")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.12)
+				)
+			)
+		)
 		(fp_text user "7"
-			(at -7.62 -0.78 270)
+			(at -5 -2.679999 270)
 			(layer "F.SilkS")
 			(uuid "eedf2d70-107c-4bf2-9e1d-5a0815596dd0")
 			(effects
@@ -1704,7 +1695,7 @@
 			)
 		)
 		(fp_text user "3V3"
-			(at 7.62 -0.78 270)
+			(at 5 -2.679999 270)
 			(layer "F.SilkS")
 			(uuid "08d2184a-6010-4d87-aa27-292c8017f407")
 			(effects
@@ -1715,7 +1706,7 @@
 			)
 		)
 		(fp_text user "6"
-			(at -7.62 -3.32 270)
+			(at -5 -5.22 270)
 			(layer "F.SilkS")
 			(uuid "4955b672-47ff-4156-b1ff-6eee802fc2a5")
 			(effects
@@ -1726,7 +1717,7 @@
 			)
 		)
 		(fp_text user "GND"
-			(at 7.62 -3.32 270)
+			(at 5 -5.22 270)
 			(layer "F.SilkS")
 			(uuid "8af2fc72-6d2e-4cb9-ae94-4e6c615eb793")
 			(effects
@@ -1737,7 +1728,7 @@
 			)
 		)
 		(fp_text user "5"
-			(at -7.62 -5.86 270)
+			(at -5 -7.76 270)
 			(layer "F.SilkS")
 			(uuid "206c9de9-598e-4ecc-9b89-69b040c1ff7e")
 			(effects
@@ -1748,7 +1739,7 @@
 			)
 		)
 		(fp_text user "5V"
-			(at 7.62 -5.86 270)
+			(at 5 -7.76 270)
 			(layer "F.SilkS")
 			(uuid "b7cf6c8e-8fda-4f89-b47c-671d66c453a8")
 			(effects
@@ -1901,7 +1892,7 @@
 		(at 162.5 107 90)
 		(descr "Mini-360 buck module 12x18 mm, on 4 header pins at the corners; IN at -Y")
 		(property "Reference" "U3"
-			(at 0 -10.5 90)
+			(at 0 0 90)
 			(layer "F.SilkS")
 			(uuid "722d9b8c-481f-4721-b86d-1c93ea391f6f")
 			(effects
@@ -1960,8 +1951,8 @@
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_rect
-			(start -6.12 -9.12)
-			(end 6.12 9.12)
+			(start -6.4 -9.4)
+			(end 6.4 9.4)
 			(stroke
 				(width 0.12)
 				(type solid)
@@ -1993,7 +1984,7 @@
 			(uuid "cd866fe9-413a-4b61-b0df-d2ea0c963f44")
 		)
 		(fp_text user "IN-"
-			(at 5.2 -6.3 90)
+			(at 3.3 -6.3 90)
 			(layer "F.SilkS")
 			(uuid "71c1a91c-3d68-4c34-8157-a5549430a496")
 			(effects
@@ -2004,7 +1995,7 @@
 			)
 		)
 		(fp_text user "IN+"
-			(at -5.2 -6.3 90)
+			(at -3.3 -6.3 90)
 			(layer "F.SilkS")
 			(uuid "51d12f6b-4ffd-4c52-88c4-fba546c3d32c")
 			(effects
@@ -2015,7 +2006,7 @@
 			)
 		)
 		(fp_text user "OUT-"
-			(at 5.2 6.3 90)
+			(at 3.3 6.3 90)
 			(layer "F.SilkS")
 			(uuid "3ba75ece-aa30-47cf-af4a-287ba38605af")
 			(effects
@@ -2026,7 +2017,7 @@
 			)
 		)
 		(fp_text user "OUT+"
-			(at -5.2 6.3 90)
+			(at -3.3 6.3 90)
 			(layer "F.SilkS")
 			(uuid "6cfd84fb-c177-4d81-a2d4-bd6a8b9193aa")
 			(effects
@@ -2081,7 +2072,7 @@
 		(descr "TO-220-3, Vertical, RM 2.54mm, see https://www.vishay.com/docs/66542/to-220-1.pdf")
 		(tags "TO-220-3 Vertical RM 2.54mm")
 		(property "Reference" "Q2"
-			(at 2.54 -4.1 0)
+			(at 2.54 2.7 0)
 			(layer "F.SilkS")
 			(uuid "8fa1d96f-d3c6-482b-b19e-5227add58dbb")
 			(effects
@@ -2496,6 +2487,7 @@
 		(property "Reference" "H4"
 			(at 0 -4.15 0)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "63cfbfd2-1b4e-4914-9e99-dc2bb657a095")
 			(effects
 				(font
@@ -2601,7 +2593,7 @@
 		(descr "C, Disc series, Radial, pin pitch=5.00mm, diameter*width=10*2.5mm^2, Capacitor, http://cdn-reichelt.de/documents/datenblatt/B300/DS_KERKO_TC.pdf")
 		(tags "C Disc series Radial pin pitch 5.00mm diameter 10mm width 2.5mm Capacitor")
 		(property "Reference" "F2"
-			(at 2.5 -2.5 90)
+			(at 2.5 2.5 90)
 			(layer "F.SilkS")
 			(uuid "360d6a47-eb9f-4955-8819-b2232ce2c080")
 			(effects
@@ -3092,6 +3084,7 @@
 		(property "Reference" "H3"
 			(at 0 -4.15 0)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "4b10fc67-f638-458d-a3e1-852604b665d1")
 			(effects
 				(font
@@ -3266,7 +3259,7 @@
 			(uuid "0bfbcd07-e073-4f31-a6a9-f49aabda19f7")
 		)
 		(fp_line
-			(start -2.56 9.31)
+			(start -2.56 8.8)
 			(end -2.56 -2.41)
 			(stroke
 				(width 0.12)
@@ -3326,8 +3319,8 @@
 			(uuid "32a0c7d3-b30f-4908-a491-851fedfeee17")
 		)
 		(fp_line
-			(start 1.25 9.31)
-			(end -2.56 9.31)
+			(start 1.25 8.8)
+			(end -2.56 8.8)
 			(stroke
 				(width 0.12)
 				(type solid)
@@ -3336,8 +3329,8 @@
 			(uuid "cd9537c2-a8ac-474a-bbfb-697481292013")
 		)
 		(fp_line
-			(start 1.25 9.31)
-			(end 5.06 9.31)
+			(start 1.25 8.8)
+			(end 5.06 8.8)
 			(stroke
 				(width 0.12)
 				(type solid)
@@ -3376,7 +3369,7 @@
 			(uuid "7786876f-6e4a-4075-9d18-a7a23bcd1084")
 		)
 		(fp_line
-			(start 5.06 9.31)
+			(start 5.06 8.8)
 			(end 5.06 -2.41)
 			(stroke
 				(width 0.12)
@@ -3750,6 +3743,7 @@
 		(property "Reference" "H2"
 			(at 0 -4.15 0)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "f684076d-f988-430d-a369-22ef3f9b541d")
 			(effects
 				(font
@@ -3855,7 +3849,7 @@
 		(descr "TO-220-3, Vertical, RM 2.54mm, see https://www.vishay.com/docs/66542/to-220-1.pdf")
 		(tags "TO-220-3 Vertical RM 2.54mm")
 		(property "Reference" "Q1"
-			(at 2.54 -4.1 0)
+			(at 2.54 2.7 0)
 			(layer "F.SilkS")
 			(uuid "1fc932ed-5010-41f6-9fed-63fc036dec4e")
 			(effects
@@ -4168,7 +4162,7 @@
 			(uuid "d60a5724-f7c5-4b74-9900-6577d5b0c781")
 		)
 		(fp_line
-			(start -2.56 9.31)
+			(start -2.56 8.8)
 			(end -2.56 -2.41)
 			(stroke
 				(width 0.12)
@@ -4228,8 +4222,8 @@
 			(uuid "e6295eef-8b16-48ea-bde2-d12899995e72")
 		)
 		(fp_line
-			(start 2.5 9.31)
-			(end -2.56 9.31)
+			(start 2.5 8.8)
+			(end -2.56 8.8)
 			(stroke
 				(width 0.12)
 				(type solid)
@@ -4238,8 +4232,8 @@
 			(uuid "355265bd-a94c-4a71-b874-0eba684ce7fa")
 		)
 		(fp_line
-			(start 2.5 9.31)
-			(end 7.56 9.31)
+			(start 2.5 8.8)
+			(end 7.56 8.8)
 			(stroke
 				(width 0.12)
 				(type solid)
@@ -4278,7 +4272,7 @@
 			(uuid "91f5e001-d0e8-4735-a77f-a017c0f158fe")
 		)
 		(fp_line
-			(start 7.56 9.31)
+			(start 7.56 8.8)
 			(end 7.56 -2.41)
 			(stroke
 				(width 0.12)
@@ -4875,7 +4869,7 @@
 		(at 130.5 112)
 		(descr "LM2596 buck module 43.5x21.2 mm, on 4 header pins at the corners; IN at -X")
 		(property "Reference" "U2"
-			(at 0 -12.1 0)
+			(at 0 0 0)
 			(layer "F.SilkS")
 			(uuid "7c11f46d-f909-432b-8173-e6104fcb7072")
 			(effects
@@ -4967,7 +4961,7 @@
 			(uuid "b7060c83-3062-43aa-bf1d-da361d2cd52d")
 		)
 		(fp_text user "IN+"
-			(at -20.25 -7.2 0)
+			(at -19.2 -7.2 0)
 			(layer "F.SilkS")
 			(uuid "4fe2c5ef-e1c3-4d1f-b9a6-953e73434e70")
 			(effects
@@ -4978,7 +4972,7 @@
 			)
 		)
 		(fp_text user "IN-"
-			(at -20.25 7.2 0)
+			(at -19.2 7.2 0)
 			(layer "F.SilkS")
 			(uuid "3c31392d-4908-4227-bf21-d6f5c0fd514d")
 			(effects
@@ -4989,7 +4983,7 @@
 			)
 		)
 		(fp_text user "OUT+"
-			(at 20.25 -7.2 0)
+			(at 19.2 -7.2 0)
 			(layer "F.SilkS")
 			(uuid "44a30f10-ac0e-42cc-a8e5-bdf5cf8d0517")
 			(effects
@@ -5000,7 +4994,7 @@
 			)
 		)
 		(fp_text user "OUT-"
-			(at 20.25 7.2 0)
+			(at 19.2 7.2 0)
 			(layer "F.SilkS")
 			(uuid "1710348e-5472-4ef8-8350-6a6503d4e96e")
 			(effects
@@ -5055,7 +5049,7 @@
 		(descr "JST XH series connector, S3B-XH-A (http://www.jst-mfg.com/product/pdf/eng/eXH.pdf)")
 		(tags "connector JST XH horizontal")
 		(property "Reference" "J3"
-			(at 2.5 -3.51 0)
+			(at 6.2 -3.51 0)
 			(layer "F.SilkS")
 			(uuid "9bf48de5-2241-4263-a74b-abe8de426243")
 			(effects
@@ -5124,7 +5118,7 @@
 			(uuid "e4215922-63a4-4b95-902d-bf7ffde166c4")
 		)
 		(fp_line
-			(start -2.56 9.31)
+			(start -2.56 8.8)
 			(end -2.56 -2.41)
 			(stroke
 				(width 0.12)
@@ -5184,8 +5178,8 @@
 			(uuid "07f005ed-72d0-46f7-a51f-11471f502151")
 		)
 		(fp_line
-			(start 2.5 9.31)
-			(end -2.56 9.31)
+			(start 2.5 8.8)
+			(end -2.56 8.8)
 			(stroke
 				(width 0.12)
 				(type solid)
@@ -5194,8 +5188,8 @@
 			(uuid "bd239e92-2caa-48e5-a34c-039a1dde6af7")
 		)
 		(fp_line
-			(start 2.5 9.31)
-			(end 7.56 9.31)
+			(start 2.5 8.8)
+			(end 7.56 8.8)
 			(stroke
 				(width 0.12)
 				(type solid)
@@ -5234,7 +5228,7 @@
 			(uuid "b2a86b59-4fd0-4c67-a344-2238ae0d6800")
 		)
 		(fp_line
-			(start 7.56 9.31)
+			(start 7.56 8.8)
 			(end 7.56 -2.41)
 			(stroke
 				(width 0.12)
