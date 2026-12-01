@@ -1,0 +1,17 @@
+# Changes here will be overwritten by Copier; NEVER EDIT MANUALLY
+_commit: v0.1.2
+_src_path: gh:jValdron/copier-kicad-scad
+author_name: Jason Valdron
+board_name: esphome-klipper-envmon
+copper_layers: 1
+description: A circuit board (KiCad) and its 3D-printed enclosure (OpenSCAD).
+fab: Home-made (etched / milled), single-sided first; may be sent to a fab later
+github_owner: jValdron
+include_example: true
+layout: single
+license: CC-BY-NC-SA-4.0
+material: PETG at 0.2 mm layer height
+printer: Creality Ender-3 S1 Pro (Klipper), 0.4 mm nozzle
+project_name: esphome-klipper-envmon
+project_title: Esphome Klipper Envmon
+slicer: OrcaSlicer

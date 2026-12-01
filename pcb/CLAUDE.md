@@ -1,0 +1,46 @@
+# KiCad conventions
+
+Managed by the copier-kicad-scad template (`copier update` overwrites this file). Project-specific notes belong in the root `CLAUDE.md`.
+
+## Layout
+
+| Path | Role |
+|---|---|
+| `pcb/<board>.kicad_pro` / `.kicad_sch` / `.kicad_pcb` | The KiCad project. One board per `.kicad_pcb`; the file name is the board name. |
+| `pcb/<board>.kicad_dru` | Custom design rules (single-sided boards: no copper on F.Cu, no vias). |
+| `scad/pcb/<board>.scad` | Generated from the board by `tools/kicad2scad.py`. Committed. Never hand-edit. |
+| `scad/pcb/<board>.stl` | KiCad's 3D view of the board (`kicad-cli pcb export stl`). Preview only, not committed. |
+| `tools/kicad2scad.py`, `tools/scad.d/kicad.mk` | Template-owned. Change them in copier-kicad-scad, then `copier update`. |
+
+## Board → OpenSCAD
+
+`make` regenerates `scad/pcb/<board>.scad` whenever the `.kicad_pcb` changes, and every part that includes it rebuilds. Use it instead of copying numbers out of KiCad:
+
+```openscad
+include <pcb/<board>.scad>   // include, not use: the variables are the point
+
+<board>_size          // [w, h] of the Edge.Cuts bounding box
+<board>_thickness
+<board>_outline       // outer Edge.Cuts polygon, <board>_cutouts for inner ones
+<board>_holes         // mounting holes: [[x, y, drill, ref], ...]
+<board>_part("J1")    // [ref, value, [x, y], rotation, side, courtyard bbox, height, footprint, hole?]
+<board>_outline_2d()  // board shape (2D); <board>_board() = bare board, 3D
+<board>_mock()        // board + a box per footprint courtyard (no KiCad needed)
+<board>_model()       // KiCad's 3D model of the assembled board (preview only)
+```
+
+- Board frame: origin at the lower-left of the outline's bounding box, +X right, +Y up (the view in KiCad, Y flipped), z = 0 at the board's bottom face. Place the whole board in a part with one `translate()` and use board-frame coordinates for everything on it.
+- Mounting holes are footprints from the `MountingHole` library or references `H<n>`. Put a hole in KiCad, never only in the enclosure.
+- Give tall or edge-mounted parts a footprint field `Height` (mm above the board) so `<board>_mock()` and clearance checks are right without 3D models.
+- Connector cutouts: position them from `<board>_part("J1")` (position, rotation, courtyard), not from measured numbers.
+- Printed parts must depend only on the generated `.scad` (numbers), never on `<board>_model()`: the STL depends on the installed KiCad 3D-model libraries and isn't committed.
+- When the board changes, commit the `.kicad_pcb`, the regenerated `scad/pcb/<board>.scad` and the re-exported STLs together. CI's `make verify` fails if `scad/pcb/` is stale.
+
+## Board design
+
+- Fab: Home-made (etched / milled), single-sided first; may be sent to a fab later.
+- Single-sided boards: copper on **B.Cu** only, through-hole parts on the front, SMD parts on B.Cu. `<board>.kicad_dru` makes DRC flag F.Cu copper and vias; use a wire jumper (a 2-pad footprint) where a track has to cross.
+- Home-fab design rules (in `<board>.kicad_pro`): 0.4 mm min clearance and track (0.6 mm default track), 0.8 mm min drill, 0.5 mm copper-to-edge. Keep them generous until a fab house is chosen; tighten in Board Setup when sending boards out.
+- Keep the outline on Edge.Cuts as closed shapes; arcs are fine. Draw it before placing parts, and set the board origin anywhere: the bridge measures from the outline.
+- Run ERC (schematic) and DRC (board) in KiCad before committing a board change.
+- Libraries: prefer the stock KiCad libraries. Project-specific symbols/footprints go in `pcb/lib/` with project-relative library tables (`${KIPRJMOD}/lib/...`), never in a global library.

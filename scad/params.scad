@@ -1,0 +1,89 @@
+// Esphome Klipper Envmon — shared parameters.
+//
+// Enclosure world frame = the board frame from pcb/esphome-klipper-envmon.scad:
+// +X right (USB-C wall), +Y back, front = -Y (connector wall), z = 0 at the
+// bottom of the base. All dimensions in mm. No geometry in this file.
+include <pcb/esphome-klipper-envmon.scad>
+
+$fn = 96;
+eps = 0.02;
+
+// --- board (from KiCad)
+pcb_holes = esphome_klipper_envmon_holes;      // [[x, y, drill, ref], ...]
+pcb_size = esphome_klipper_envmon_size;           // [70, 50]
+pcb_t = esphome_klipper_envmon_thickness;
+
+// --- enclosure
+wall_t = 2;
+floor_t = 2;
+chamfer = 0.6;          // bottom edge, fights elephant foot
+pcb_clr = 1.0;          // board edge to inner wall
+pcb_lift = 5;           // floor to board bottom: standoff height, room for THT leads + solder
+top_clr = 21;           // board top to lid underside; tallest part is a standing TO-220 (~19)
+standoff_d = 7.5;       // board standoffs at the M3 holes, heat-set insert inside
+standoff_insert_depth = 5.5;
+
+// --- lid
+lid_t = 2.4;
+lid_lip_h = 1.6;        // lip that drops inside the walls to locate the lid
+lid_lip_w = 1.2;
+lid_lip_clr = 0.3;
+
+// --- screws: M3 into heat-set inserts in corner bosses outside the board
+insert_d = 4.0;         // heat-set insert bore (M3, ~4.0 mm)
+insert_depth = 6;
+boss_d = 9;
+boss_offset = 3.2;      // boss centre from each inner corner, diagonally outward
+screw_clr_d = 3.4;
+screw_head_d = 6.2;     // counterbore for M3 button/socket heads
+screw_head_h = 1.2;
+
+// --- cut-outs (heights measured from the board's top face)
+xh_open_h = 7.6;        // JST-XH side-entry housing height ~7 mm
+xh_open_clr = 0.3;
+dc_open_w = 10.5;       // DC-005 face 9 x 11 mm; wider so the plug's overmold reaches in
+dc_open_h = 11.8;
+usb_open = [12.5, 7.0]; // USB-C plug overmold, rounded slot
+usb_z_above_pcb = 2.5 + 1.0 + 1.6; // header plastic + Super Mini PCB + half the receptacle
+usb_y = esphome_klipper_envmon_part("U1")[2][1]; // USB-C is on the Super Mini's centre line
+
+// --- front-wall labels
+connector_labels = [["J1", "24V IN"], ["J2", "PI FAN"], ["J3", "LED"], ["J4", "DHT"]]; // front wall
+dc_label = "FAN 12V";  // left wall, over the DC jack
+label_size = 2.4;
+label_depth = 0.6;
+
+// --- vents
+vent_w = 2;
+vent_pitch = 4.5;
+
+// --- DHT22 holder (bare AM2302: 15.1 x 25.1 x 7.7 incl. the mounting tab, datasheet)
+dht_body = [15.1, 7.7, 25.1];   // W x D x H
+dht_fit = 0.35;                 // per side: it slides in from the top
+dht_wall = 1.6;
+dht_lip = 1.4;                  // front lip that keeps it from falling forward
+dht_window = [11.5, 19];        // front opening over the grille
+dht_pin_room = 11;              // below the body: pins + solder joints + heat-shrink
+dht_cable_d = 4.2;              // cable exit (3-core ~3.5 mm)
+dht_ear = [8, 2.4];             // mounting ears, M3
+// ======================================================================
+// Derived
+cav_min = [-pcb_clr, -pcb_clr];
+cav_max = pcb_size + [pcb_clr, pcb_clr];
+cav_size = cav_max - cav_min;
+pcb_z = floor_t + pcb_lift;                // board bottom
+pcb_top = pcb_z + pcb_t;
+base_h = pcb_top + top_clr;                 // top of the walls, lid sits here
+boss_xy = [for (c = [[cav_min[0], cav_min[1], -1, -1], [cav_max[0], cav_min[1], 1, -1],
+                     [cav_min[0], cav_max[1], -1, 1], [cav_max[0], cav_max[1], 1, 1]])
+           [c[0] + c[2] * boss_offset, c[1] + c[3] * boss_offset]];
+
+dht_in = [dht_body[0] + 2 * dht_fit, dht_body[1] + 2 * dht_fit];
+dht_outer = [dht_in[0] + 2 * dht_wall, dht_in[1] + dht_wall + dht_lip];
+dht_h = dht_wall + dht_pin_room + dht_body[2];
+
+assert(boss_offset * sqrt(2) - insert_d / 2 >= 1.2, "too little plastic between the insert and the cavity");
+assert(lid_lip_h < top_clr - 2, "lid lip hits the tallest parts");
+
+echo(str("envmon enclosure: ", cav_size[0] + 2 * wall_t, " x ", cav_size[1] + 2 * wall_t,
+         " x ", base_h + lid_t, " mm (without corner bosses)"));

@@ -1,0 +1,46 @@
+// Enclosure lid — flat plate over the base, M3 screws into the base's corner
+// inserts. A lip drops inside the walls to locate it. Vent slots over the
+// LM2596 and the MOSFETs.
+//
+// Axes: board frame (+X right / USB-C side, +Y back, front = -Y), z = 0 at
+// the lid's underside, which sits on the base's walls (assembly: z = base_h).
+// Print top face down (the print orientation flips it).
+include <params.scad>
+use <common.scad>
+
+module envmon_lid_body() {
+    difference() {
+        union() {
+            linear_extrude(lid_t) shell_2d();
+            // locating lip
+            translate([0, 0, -lid_lip_h]) linear_extrude(lid_lip_h + eps) difference() {
+                cavity_2d(grow = -lid_lip_clr);
+                cavity_2d(grow = -lid_lip_clr - lid_lip_w);
+            }
+        }
+        for (p = boss_xy) {
+            translate([p[0], p[1], -1]) cylinder(d = screw_clr_d, h = lid_t + 2);
+            translate([p[0], p[1], lid_t - screw_head_h]) cylinder(d = screw_head_d, h = screw_head_h + eps);
+        }
+        vents();
+    }
+}
+
+// Slots over the LM2596 (U2) and the MOSFETs (Q1, Q2).
+module vents() {
+    for (r = ["U2", "Q1", "Q2"]) {
+        b = part_box(r);
+        n = max(1, floor((b[1][0] - b[0][0] - 4) / vent_pitch));
+        x0 = (b[0][0] + b[1][0]) / 2 - (n - 1) * vent_pitch / 2;
+        for (i = [0:n - 1])
+            translate([x0 + i * vent_pitch - vent_w / 2, b[0][1] + 2, -1])
+                cube([vent_w, b[1][1] - b[0][1] - 4, lid_t + 2]);
+    }
+}
+
+// Print orientation: flipped, top face on the bed.
+module envmon_lid() {
+    translate([0, 0, lid_t]) mirror([0, 0, 1]) envmon_lid_body();
+}
+
+envmon_lid();
