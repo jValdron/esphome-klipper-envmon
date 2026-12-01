@@ -1,5 +1,5 @@
 # Changes here will be overwritten by Copier; NEVER EDIT MANUALLY
-_commit: v0.2.8
+_commit: v0.2.9
 _src_path: gh:jValdron/copier-kicad-scad
 author_name: Jason Valdron
 description: A circuit board (KiCad) and its 3D-printed enclosure (OpenSCAD).

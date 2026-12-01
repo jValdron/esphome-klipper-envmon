@@ -18,12 +18,3 @@
 #   .libs/BOLTS.scad:
 #   	...curl + sha256sum -c + tar...
 
-# --- make print / print-steps / print-transfer / print-transparency
-# Brother HL-L2320D on brlaser (Brother's own driver shrinks every page ~4 %).
-# Transfer paper and transparencies go in the manual feed slot, one at a time.
-# This printer silently drops jobs (no output, no error) with MediaType=TRANS or
-# Resolution=1200x600dpi: transparencies print as THIN, everything at 600 dpi.
-FAB_PRINTER                 := Brother_HL-L2320D
-FAB_PRINT_TRANSFER_OPTS     := -o InputSlot=Manual -o MediaType=THICK -o Resolution=600dpi -o brlaserEconomode=False
-FAB_PRINT_TRANSPARENCY_OPTS := -o InputSlot=Manual -o MediaType=THIN -o Resolution=600dpi -o brlaserEconomode=False
-FAB_PRINT_STEPS_OPTS        := -o InputSlot=Tray1 -o MediaType=PLAIN
