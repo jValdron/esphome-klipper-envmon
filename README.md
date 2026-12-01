@@ -15,7 +15,7 @@ The board runs from the printer's 24 V accessory port. Home Assistant, Prometheu
 
 ## Board
 
-The KiCad 10 project is in [`pcb/`](pcb/) ([schematic](docs/schematic.svg)). It is a single-sided 80 × 60 mm board, all copper on the bottom layer, with no jumpers. It's meant to be etched at home ([copper layer](docs/copper.svg), as seen from the component side; for toner transfer, print it as-is, unmirrored).
+The KiCad 10 project is in [`pcb/`](pcb/) ([schematic](docs/schematic.svg)). It is a single-sided 80 × 60 mm board, all copper on the bottom layer, with no jumpers. It's meant to be etched at home ([copper layer](docs/copper.svg), as seen from the component side). `make fab` plots the masks into `fab/esphome-klipper-envmon/`: etch mask, UV solder mask, silkscreen, outline, drill map and Gerbers. The PDFs are 1:1 and ready to lay printed side down on the board, so print them at actual size, without mirroring.
 
 | Ref | Part | Notes |
 |---|---|---|
@@ -76,6 +76,7 @@ Requires [OpenSCAD](https://openscad.org/) (a recent nightly, for the manifold b
 make           # regenerate scad/pcb/ from the board and export changed parts
 make check     # build all parts and evaluate the assemblies; fail on any warning
 make verify    # rebuild and compare with the committed STLs and scad/pcb/ (what CI runs)
+make fab       # etch / solder mask / silkscreen PDFs, drill files and Gerbers in fab/
 ```
 
 Open `scad/assembly.scad` in OpenSCAD for a preview of everything put together, board included.
