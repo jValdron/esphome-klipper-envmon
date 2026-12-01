@@ -1,5 +1,5 @@
 # Changes here will be overwritten by Copier; NEVER EDIT MANUALLY
-_commit: v0.2.0
+_commit: v0.2.1
 _src_path: gh:jValdron/copier-kicad-scad
 author_name: Jason Valdron
 board_name: esphome-klipper-envmon
