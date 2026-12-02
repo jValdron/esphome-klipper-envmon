@@ -1,8 +1,9 @@
-// Enclosure base — tray for the envmon board. The board screws onto four
-// standoffs (M3 heat-set inserts) at its mounting holes. The 24V input and the
-// three 3-pin JST-XH connectors come out of the front wall, the 12V DC jack out
-// of the left wall, the ESP32-C3's USB-C out of the right wall. The lid screws
-// into M3 inserts in the four corner bosses. Every cut-out and standoff comes
+// Enclosure base — tray for the envmon board. The board sits on four standoffs
+// at its mounting holes; four M3 screws come up from underneath (heads flush in
+// the bottom), through the standoffs and the board, into inserts in the lid's
+// posts, clamping the lot. The 24V input and the three 3-pin JST-XH connectors
+// come out of the front wall, the 12V DC jack out of the left wall, the
+// ESP32-C3's USB-C out of the right wall. Every cut-out and standoff comes
 // from the board (pcb/esphome-klipper-envmon.scad): move a part in KiCad, run
 // `make`, and the case follows.
 //
@@ -14,36 +15,37 @@ use <common.scad>
 module envmon_base_body() {
     difference() {
         union() {
-            // walls, bottom edge chamfered (each piece hulled on its own: a hull
-            // over the bosses too would fill the walls out to them)
-            hull() {
-                linear_extrude(eps) offset(delta = -chamfer) outer_2d();
-                translate([0, 0, chamfer]) linear_extrude(base_h - chamfer) outer_2d();
+            difference() {
+                // walls, bottom edge chamfered
+                hull() {
+                    linear_extrude(eps) offset(delta = -chamfer) outer_2d();
+                    translate([0, 0, chamfer]) linear_extrude(base_h - chamfer) outer_2d();
+                }
+                translate([0, 0, floor_t]) linear_extrude(base_h) cavity_2d();
+                connector_cuts();
+                dc_cut();
+                usb_cut();
+                back_vents();
+                labels();
             }
-            for (p = boss_xy) translate(p) {
-                cylinder(d1 = boss_d - 2 * chamfer, d2 = boss_d, h = chamfer + eps);
-                translate([0, 0, chamfer]) cylinder(d = boss_d, h = base_h - chamfer);
-            }
+            standoffs();
         }
-        translate([0, 0, floor_t]) linear_extrude(base_h) cavity_2d();
-        // lid inserts
-        for (p = boss_xy) translate([p[0], p[1], base_h - insert_depth]) cylinder(d = insert_d, h = insert_depth + eps);
-        connector_cuts();
-        dc_cut();
-        usb_cut();
-        back_vents();
-        labels();
+        screw_holes();
     }
-    standoffs();
 }
 
 module standoffs() {
     for (h = pcb_holes)
-        translate([h[0], h[1], floor_t - eps])
-            difference() {
-                cylinder(d = standoff_d, h = pcb_lift + eps);
-                translate([0, 0, pcb_lift + eps - standoff_insert_depth]) cylinder(d = insert_d, h = standoff_insert_depth + eps);
-            }
+        translate([h[0], h[1], floor_t - eps]) cylinder(d = standoff_d, h = pcb_lift + eps);
+}
+
+// Lid screws, from the bottom: clearance up through floor and standoff, head
+// counterbore in the bottom face.
+module screw_holes() {
+    for (h = pcb_holes) translate([h[0], h[1], 0]) {
+        translate([0, 0, -eps]) cylinder(d = screw_clr_d, h = pcb_z + 2 * eps);
+        translate([0, 0, -eps]) cylinder(d = screw_head_d, h = screw_head_h + eps);
+    }
 }
 
 // JST-XH side-entry headers, through the front wall.

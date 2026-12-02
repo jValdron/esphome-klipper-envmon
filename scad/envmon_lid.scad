@@ -1,6 +1,7 @@
-// Enclosure lid — flat plate over the base, M3 screws into the base's corner
-// inserts. A lip drops inside the walls to locate it. Vent slots over the
-// LM2596 and the MOSFETs.
+// Enclosure lid — flat plate over the base. A lip drops inside the walls to
+// locate it; four posts come down onto the board at its mounting holes, with an
+// M3 heat-set insert in each tip for the screws coming up from under the base.
+// Vent slots over the LM2596 and the MOSFETs.
 //
 // Axes: board frame (+X right / USB-C side, +Y back, front = -Y), z = 0 at
 // the lid's underside, which sits on the base's walls (assembly: z = base_h).
@@ -11,17 +12,18 @@ use <common.scad>
 module envmon_lid_body() {
     difference() {
         union() {
-            linear_extrude(lid_t) shell_2d();
+            linear_extrude(lid_t) outer_2d();
             // locating lip
             translate([0, 0, -lid_lip_h]) linear_extrude(lid_lip_h + eps) difference() {
                 cavity_2d(grow = -lid_lip_clr);
                 cavity_2d(grow = -lid_lip_clr - lid_lip_w);
             }
+            // posts, down to the board's top face
+            for (h = pcb_holes)
+                translate([h[0], h[1], -top_clr]) cylinder(d = post_d, h = top_clr + eps);
         }
-        for (p = boss_xy) {
-            translate([p[0], p[1], -1]) cylinder(d = screw_clr_d, h = lid_t + 2);
-            translate([p[0], p[1], lid_t - screw_head_h]) cylinder(d = screw_head_d, h = screw_head_h + eps);
-        }
+        for (h = pcb_holes)
+            translate([h[0], h[1], -top_clr - eps]) cylinder(d = insert_d, h = insert_depth + eps);
         vents();
     }
 }

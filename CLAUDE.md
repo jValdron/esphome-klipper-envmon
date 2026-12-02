@@ -44,8 +44,10 @@ Decisions so far:
   from corners; Super Mini rows 15.24; all measured).
 - Unverified: DC-005 pin positions (KiCad generic BarrelJack_Horizontal); JST-XH side-entry
   housing height (front cut-outs assume ~7 mm).
-- Enclosure: base + lid. Board screws onto 4 standoffs (M3 heat-set inserts); lid screws
-  into inserts in four corner bosses outside the board. 1 mm board-to-wall clearance.
+- Enclosure: base + lid, plain box (no bosses outside the walls). Board sits on 4 base
+  standoffs at its holes; lid has 4 posts down onto the board at the same holes, M3
+  heat-set insert in each tip. 4x M3x12 from under the base (heads flush) clamp base,
+  board and lid together, so the board is loose with the lid off. 1 mm board-to-wall clearance.
   DHT22 holder for the bare AM2302 (slides in from the top, cable out the bottom, M3 ears).
 - Wire colours on existing leads: black = GND, green = data, red = V+.
 

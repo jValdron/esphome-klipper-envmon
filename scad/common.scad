@@ -29,14 +29,6 @@ module outer_2d() {
     offset(r = wall_t) cavity_2d();
 }
 
-// Walls plus the four corner screw bosses.
-module shell_2d() {
-    union() {
-        outer_2d();
-        for (p = boss_xy) translate(p) circle(d = boss_d);
-    }
-}
-
 // Courtyard of a board part as [[x0, y0], [x1, y1]] (board frame).
 function part_box(ref) = esphome_klipper_envmon_part(ref)[5];
 

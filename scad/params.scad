@@ -20,8 +20,7 @@ chamfer = 0.6;          // bottom edge, fights elephant foot
 pcb_clr = 1.0;          // board edge to inner wall
 pcb_lift = 5;           // floor to board bottom: standoff height, room for THT leads + solder
 top_clr = 21;           // board top to lid underside; tallest part is a standing TO-220 (~19)
-standoff_d = 7.5;       // board standoffs at the M3 holes, heat-set insert inside
-standoff_insert_depth = 5.5;
+standoff_d = 7.5;       // board standoffs at the M3 holes (screw clearance through)
 
 // --- lid
 lid_t = 2.4;
@@ -29,14 +28,16 @@ lid_lip_h = 1.6;        // lip that drops inside the walls to locate the lid
 lid_lip_w = 1.2;
 lid_lip_clr = 0.3;
 
-// --- screws: M3 into heat-set inserts in corner bosses outside the board
+// --- screws: M3 from under the base, up through the standoff and the board's
+// mounting hole into a heat-set insert in a lid post; clamps base, board and lid.
+// Nothing sticks out of the walls and the lid top stays clean.
+post_d = 7.5;           // lid posts, down onto the board at its mounting holes
 insert_d = 4.0;         // heat-set insert bore (M3, ~4.0 mm)
 insert_depth = 6;
-boss_d = 9;
-boss_offset = 3.2;      // boss centre from each inner corner, diagonally outward
 screw_clr_d = 3.4;
-screw_head_d = 6.2;     // counterbore for M3 button/socket heads
-screw_head_h = 1.2;
+screw_len = 12;         // M3 x 12 (under-head length)
+screw_head_d = 6.2;     // counterbore for M3 button/socket heads, in the base's bottom
+screw_head_h = 2.0;     // counterbore depth: the head sits flush (button head ~1.65)
 
 // --- cut-outs (heights measured from the board's top face)
 xh_open_h = 7.6;        // JST-XH side-entry housing height ~7 mm
@@ -74,16 +75,17 @@ cav_size = cav_max - cav_min;
 pcb_z = floor_t + pcb_lift;                // board bottom
 pcb_top = pcb_z + pcb_t;
 base_h = pcb_top + top_clr;                 // top of the walls, lid sits here
-boss_xy = [for (c = [[cav_min[0], cav_min[1], -1, -1], [cav_max[0], cav_min[1], 1, -1],
-                     [cav_min[0], cav_max[1], -1, 1], [cav_max[0], cav_max[1], 1, 1]])
-           [c[0] + c[2] * boss_offset, c[1] + c[3] * boss_offset]];
+screw_tip_z = screw_head_h + screw_len;    // assembled, from the base's bottom
 
 dht_in = [dht_body[0] + 2 * dht_fit, dht_body[1] + 2 * dht_fit];
 dht_outer = [dht_in[0] + 2 * dht_wall, dht_in[1] + dht_wall + dht_lip];
 dht_h = dht_wall + dht_pin_room + dht_body[2];
 
-assert(boss_offset * sqrt(2) - insert_d / 2 >= 1.2, "too little plastic between the insert and the cavity");
+assert(screw_tip_z - pcb_top >= 4, "lid screw too short to bite into the post's insert");
+assert(screw_tip_z - pcb_top <= insert_depth - 0.3, "lid screw bottoms out in the post's insert");
+assert(screw_head_h < floor_t + pcb_lift - 2, "head counterbore leaves too little standoff");
+assert((post_d - insert_d) / 2 >= 1.4, "lid post wall too thin around the insert");
 assert(lid_lip_h < top_clr - 2, "lid lip hits the tallest parts");
 
 echo(str("envmon enclosure: ", cav_size[0] + 2 * wall_t, " x ", cav_size[1] + 2 * wall_t,
-         " x ", base_h + lid_t, " mm (without corner bosses)"));
+         " x ", base_h + lid_t, " mm"));
