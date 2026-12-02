@@ -48,6 +48,8 @@ Decisions so far:
   standoffs at its holes; lid has 4 posts down onto the board at the same holes, M3
   heat-set insert in each tip. 4x M3x12 from under the base (heads flush) clamp base,
   board and lid together, so the board is loose with the lid off. 1 mm board-to-wall clearance.
+  Mounting: 4 floor bosses on a 70x32 rectangle (board frame (5,12)-(75,44), clear of all THT
+  pads), M3 heat-set insert pressed in from inside on a 1 mm shoulder, screw from below.
   DHT22 holder for the bare AM2302 (slides in from the top, cable out the bottom, M3 ears).
 - Wire colours on existing leads: black = GND, green = data, red = V+.
 

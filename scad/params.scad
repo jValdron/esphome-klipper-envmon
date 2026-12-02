@@ -10,7 +10,7 @@ eps = 0.02;
 
 // --- board (from KiCad)
 pcb_holes = esphome_klipper_envmon_holes;      // [[x, y, drill, ref], ...]
-pcb_size = esphome_klipper_envmon_size;           // [70, 50]
+pcb_size = esphome_klipper_envmon_size;           // [80, 60]
 pcb_t = esphome_klipper_envmon_thickness;
 
 // --- enclosure
@@ -38,6 +38,17 @@ screw_clr_d = 3.4;
 screw_len = 12;         // M3 x 12 (under-head length)
 screw_head_d = 6.2;     // counterbore for M3 button/socket heads, in the base's bottom
 screw_head_h = 2.0;     // counterbore depth: the head sits flush (button head ~1.65)
+
+// --- mounting: M3 heat-set inserts in floor bosses, pressed in from the inside,
+// so a screw from below (through a shelf, bracket...) pulls each insert against
+// the floor under it instead of out of its bore. Positions are a 70 x 32 rectangle
+// clear of every through-hole pad on the board (>= 5.6 mm, centre to pad), so the
+// bosses can rise to just under the board.
+mount_xy = [[5, 12], [75, 12], [5, 44], [75, 44]];  // board frame
+mount_boss_d = 7.5;
+mount_shoulder = 1.0;   // floor under the insert (5 layers): what the screw pulls against
+mount_board_gap = 0.4;  // boss top to board bottom
+mount_screw_d = 3.4;    // M3 clearance through the shoulder
 
 // --- cut-outs (heights measured from the board's top face)
 xh_open_h = 7.6;        // JST-XH side-entry housing height ~7 mm
@@ -79,12 +90,23 @@ screw_tip_z = screw_head_h + screw_len;    // assembled, from the base's bottom
 
 dht_in = [dht_body[0] + 2 * dht_fit, dht_body[1] + 2 * dht_fit];
 dht_outer = [dht_in[0] + 2 * dht_wall, dht_in[1] + dht_wall + dht_lip];
+mount_top = pcb_z - mount_board_gap;
+mount_insert_depth = mount_top - mount_shoulder;   // takes an M3 x 5.7 insert (~0.1 proud)
 dht_h = dht_wall + dht_pin_room + dht_body[2];
 
 assert(screw_tip_z - pcb_top >= 4, "lid screw too short to bite into the post's insert");
 assert(screw_tip_z - pcb_top <= insert_depth - 0.3, "lid screw bottoms out in the post's insert");
 assert(screw_head_h < floor_t + pcb_lift - 2, "head counterbore leaves too little standoff");
 assert((post_d - insert_d) / 2 >= 1.4, "lid post wall too thin around the insert");
+assert(mount_insert_depth >= 5.5, "mounting boss too short for an M3 x 5.7 insert");
+assert((mount_boss_d - insert_d) / 2 >= 1.4, "mounting boss wall too thin around the insert");
+for (m = mount_xy, h = pcb_holes)
+    assert(norm(m - [h[0], h[1]]) >= (insert_d + screw_head_d) / 2 + 2,  // bosses may merge, bores may not
+           "mounting insert too close to a lid screw");
+for (m = mount_xy)
+    assert(m[0] - mount_boss_d / 2 >= cav_min[0] && m[0] + mount_boss_d / 2 <= cav_max[0]
+           && m[1] - mount_boss_d / 2 >= cav_min[1] && m[1] + mount_boss_d / 2 <= cav_max[1],
+           "mounting boss outside the cavity");
 assert(lid_lip_h < top_clr - 2, "lid lip hits the tallest parts");
 
 echo(str("envmon enclosure: ", cav_size[0] + 2 * wall_t, " x ", cav_size[1] + 2 * wall_t,

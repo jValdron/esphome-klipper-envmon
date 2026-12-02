@@ -3,7 +3,8 @@
 // the bottom), through the standoffs and the board, into inserts in the lid's
 // posts, clamping the lot. The 24V input and the three 3-pin JST-XH connectors
 // come out of the front wall, the 12V DC jack out of the left wall, the
-// ESP32-C3's USB-C out of the right wall. Every cut-out and standoff comes
+// ESP32-C3's USB-C out of the right wall. Four more bosses in the floor take
+// M3 inserts (pressed in from inside) for screwing the box down from below. Every cut-out and standoff comes
 // from the board (pcb/esphome-klipper-envmon.scad): move a part in KiCad, run
 // `make`, and the case follows.
 //
@@ -29,8 +30,10 @@ module envmon_base_body() {
                 labels();
             }
             standoffs();
+            mount_bosses();
         }
         screw_holes();
+        mount_holes();
     }
 }
 
@@ -45,6 +48,19 @@ module screw_holes() {
     for (h = pcb_holes) translate([h[0], h[1], 0]) {
         translate([0, 0, -eps]) cylinder(d = screw_clr_d, h = pcb_z + 2 * eps);
         translate([0, 0, -eps]) cylinder(d = screw_head_d, h = screw_head_h + eps);
+    }
+}
+
+module mount_bosses() {
+    for (m = mount_xy)
+        translate([m[0], m[1], floor_t - eps]) cylinder(d = mount_boss_d, h = mount_top - floor_t + eps);
+}
+
+// Insert bore from the top down to the shoulder, M3 clearance on through the bottom.
+module mount_holes() {
+    for (m = mount_xy) translate([m[0], m[1], 0]) {
+        translate([0, 0, -eps]) cylinder(d = mount_screw_d, h = mount_shoulder + 2 * eps);
+        translate([0, 0, mount_shoulder]) cylinder(d = insert_d, h = mount_insert_depth + eps);
     }
 }
 
