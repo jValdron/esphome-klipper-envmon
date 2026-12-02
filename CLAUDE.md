@@ -16,6 +16,9 @@ Decisions so far:
 - MCU: ESP32-C3 Super Mini (on-board USB-C for flashing; avoid GPIO 2/8/9, strapping).
 - Power: 24 V in (Ender accessory port, JST-XH 2) -> LM2596 module set to 12 V
   (exhaust fan) -> Mini-360 12 V -> 5 V (ESP). Both modules from the kit.
+- Power budget: the Ender S1 accessory port is rated 1.5 A max at 24 V. Estimated board
+  worst case ~0.9 A (exhaust 0.34 A via LM2596, Pi fans 0.1-0.2 A, LEDs ~0.3 A full white,
+  ESP <0.07 A); typical 0.3-0.5 A. Check new loads against the 1.5 A limit.
 - No relay: every load is DC, switched low-side by IRLB8721 TO-220, standing (100R gate, 10k pulldown,
   flyback diode across each fan).
 - Exhaust fan: Hose Vary 120x38 12 V 7 W (~0.6 A), 2-wire, 5.5x2.1 barrel plug; PWM'd
