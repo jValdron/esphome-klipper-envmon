@@ -27,7 +27,9 @@ Decisions so far:
 - Pi fans (was the relay, "mainsail0 Fan"): 2x 12 V fans in series on 24 V, MOSFET on
   the existing JST-XH 3 connector. On/off in firmware (series fans PWM poorly).
 - LED bar: 24 V addressable strip (WS2811-type, 5 pixels), 24 V straight from the
-  input, 3.3 V data through 330R (works today from the D1 mini, so no level shifter).
+  input, 3.3 V data from GPIO3 through R5 = 33R (series, protects the pin). Rev 1 had 330R:
+  the bar ignored data through it (it lights full white at power-up until it gets a frame);
+  bridged, it works, as from the D1 mini. 33R not yet tested on the bar.
 - Fuses: radial PTCs from the kit (1 A hold max): F1 on the LM2596 branch, F2 on the
   24 V outputs (Pi fans + LEDs), splitting the ~0.8 A worst case. No reverse-polarity
   diode; the XH input is keyed.

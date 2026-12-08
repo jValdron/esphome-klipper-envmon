@@ -25,7 +25,7 @@ The KiCad 10 project is in [`pcb/`](pcb/) ([schematic](docs/schematic.svg)). It 
 | Q1, Q2 | IRLB8721 | low-side switches, 100 Ω gate, 10 kΩ pull-down |
 | D1, D2 | 1N5819 | flyback across each fan |
 | F1, F2 | 1 A PTC (radial) | LM2596 branch / 24 V outputs |
-| R5 | 330 Ω | LED data |
+| R5 | 33 Ω | LED data (series, protects GPIO3; 330 Ω stopped the bar reading data) |
 | R6 | 10 kΩ | DHT22 pull-up |
 | J1 | JST-XH 2, right angle | 24 V in: 1 +24V, 2 GND |
 | J2 | JST-XH 3, right angle | Pi fans: 1 +24V, 2–3 switched return |

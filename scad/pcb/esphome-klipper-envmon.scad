@@ -43,7 +43,7 @@ esphome_klipper_envmon_parts = [
     ["R2", "100", [29, 27], 0, "top", [[27.5, 25.5], [32.59, 28.5]], undef, "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P2.54mm_Vertical", false],
     ["R3", "10k", [50, 23], 0, "top", [[48.5, 21.5], [53.59, 24.5]], undef, "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P2.54mm_Vertical", false],
     ["R4", "10k", [29, 33], 0, "top", [[27.5, 31.5], [32.59, 34.5]], undef, "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P2.54mm_Vertical", false],
-    ["R5", "330", [55, 14], 0, "top", [[53.5, 12.5], [58.59, 15.5]], undef, "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P2.54mm_Vertical", false],
+    ["R5", "33", [55, 14], 0, "top", [[53.5, 12.5], [58.59, 15.5]], undef, "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P2.54mm_Vertical", false],
     ["R6", "10k", [68.88, 17], 0, "top", [[67.38, 15.5], [72.47, 18.5]], undef, "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P2.54mm_Vertical", false],
     ["U1", "ESP32-C3 Super Mini", [68.74, 30], 270, "top", [[56.98, 20.5], [80.5, 39.5]], 6.5, "envmon:ESP32-C3_SuperMini", false],
     ["U2", "LM2596 -> 12V", [30.5, 48], 0, "top", [[8.25, 36.9], [52.75, 59.1]], 15, "envmon:LM2596_Module", false],

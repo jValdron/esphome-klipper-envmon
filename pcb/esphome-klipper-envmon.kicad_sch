@@ -2841,7 +2841,7 @@
 	(symbol (lib_id "Device:R") (at 55.88 144.78 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
 		(uuid "cdeef4ce-6549-599f-96b4-a1c73dd2336f")
 		(property "Reference" "R5" (at 55.88 140.97 90) (effects (font (size 1.27 1.27))))
-		(property "Value" "330" (at 55.88 149.225 90) (effects (font (size 1.27 1.27))))
+		(property "Value" "33" (at 55.88 149.225 90) (effects (font (size 1.27 1.27))))
 		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P2.54mm_Vertical" (at 55.88 144.78 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(property "Datasheet" "" (at 55.88 144.78 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(pin "1" (uuid "3e15f16f-2c8c-4cbf-978c-0e175a8ea8fc"))

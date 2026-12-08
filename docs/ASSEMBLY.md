@@ -21,7 +21,7 @@ Component side, front edge (connectors) at the bottom. Square pads mark pin 1: t
 
 Lowest parts first, so the board sits flat on the bench:
 
-1. **Resistors**: R1, R2 = 100 Ω (gates), R3, R4 = 10 kΩ (gate pull-downs), R5 = 330 Ω (LED data), R6 = 10 kΩ (DHT pull-up).
+1. **Resistors**: R1, R2 = 100 Ω (gates), R3, R4 = 10 kΩ (gate pull-downs), R5 = 33 Ω (LED data; not 330 Ω: the bar ignores data through it), R6 = 10 kΩ (DHT pull-up).
 2. **Diodes** D1, D2 (1N5819): the band goes to the square pad (the **+V** side), not the one marked A. Backwards, they short the fan supply when the MOSFET turns on.
 3. **PTCs** F1, F2.
 4. **MOSFETs** Q1 (Pi fans), Q2 (exhaust), standing, metal tab toward the back of the board (the double line on the outline), so the square pad is the gate. Keep them low enough to clear the lid (~19 mm max).
