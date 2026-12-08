@@ -41,18 +41,55 @@ web_server:
 
 prometheus:
 
+globals:
+  - id: exhaust_target # last speed asked for, 0..1
+    type: float
+    initial_value: "0"
+  - id: exhaust_running
+    type: bool
+    initial_value: "false"
+
 output:
   - platform: ledc
     id: exhaust_pwm
     pin: GPIO0
     frequency: 1000 Hz # like the dimmer it came with; try 100-500 Hz if it hums
-    min_power: 0.3 # below ~30% the fan stalls
+    min_power: 0.6 # measured: below ~60% duty the fan stalls, so speed 1-100% maps to 60-100% duty
     zero_means_zero: true
+
+  # What the fan drives. Starting from off below 50% speed, run at full speed
+  # for 1.5 s first (50% duty is not enough to spin it up), then settle low.
+  - platform: template
+    id: exhaust_level
+    type: float
+    write_action:
+      - lambda: |-
+          id(exhaust_target) = state;
+          if (state <= 0.0f) {
+            id(exhaust_kick).stop();
+            id(exhaust_running) = false;
+            id(exhaust_pwm).set_level(0.0f);
+          } else if (!id(exhaust_running) && state < 0.5f) {
+            id(exhaust_running) = true;
+            id(exhaust_pwm).set_level(1.0f);
+            id(exhaust_kick).execute();
+          } else if (!id(exhaust_kick).is_running() || state >= 0.5f) {
+            id(exhaust_kick).stop();
+            id(exhaust_running) = true;
+            id(exhaust_pwm).set_level(state);
+          }
+
+script:
+  - id: exhaust_kick
+    mode: restart
+    then:
+      - delay: 1500ms
+      - lambda: id(exhaust_pwm).set_level(id(exhaust_target));
 
 fan:
   - platform: speed
     id: exhaust_fan
-    output: exhaust_pwm
+    output: exhaust_level
     name: "Enclosure Exhaust Fan"
     restore_mode: RESTORE_DEFAULT_OFF
 
