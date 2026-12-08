@@ -66,7 +66,9 @@ Printable STLs are in [`models/`](models/), generated from the OpenSCAD sources 
 | `envmon_lid` | Lid with a locating lip and vents over the buck converter and MOSFETs. Print top face down. |
 | `dht22_holder` | Sleeve for a bare AM2302/DHT22 on a cable: grille window, cable strain relief, M3 ears. Print on its back. |
 
-Hardware: 8 × M3 heat-set inserts (4.0 mm bore), 4 × M3 × 6 (board), 4 × M3 × 8 (lid).
+Hardware: 8 × M3 heat-set inserts (4.0 mm bore): 4 in the lid posts, 4 in the floor for mounting the box; 4 × M3 × 12 from under the base clamp base, board and lid.
+
+Step by step: [docs/ASSEMBLY.md](docs/ASSEMBLY.md).
 
 ## Building
 
