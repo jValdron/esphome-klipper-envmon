@@ -1,7 +1,7 @@
 # Printer environmental monitor: ESP32-C3 Super Mini on the custom board (pcb/).
 # Same name / IP as the ESP8266 build (printer-envmon0.orig.yaml), so Home
-# Assistant and Prometheus history carry over. Copy the api key from the
-# dashboard's copy before pushing (`uv run esphome/esph.py pull` shows it).
+# Assistant and Prometheus history carry over. API key in the dashboard's
+# secrets.yaml as printer_envmon0__encryption_key (the ESP8266's key).
 #
 # Pin map (pcb/esphome-klipper-envmon.kicad_sch):
 #   GPIO0  exhaust fan, 12 V, PWM through Q2 (IRLB8721), barrel jack J5
@@ -22,10 +22,11 @@ logger:
 
 api:
   encryption:
-    key: "xx="
+    key: !secret printer_envmon0__encryption_key
 
 ota:
   - platform: esphome
+    encryption:
 
 wifi:
   ssid: !secret wifi_ssid
@@ -64,7 +65,8 @@ switch:
 light:
   - platform: esp32_rmt_led_strip
     chipset: WS2812
-    rgb_order: BRG
+    rmt_symbols: 192 # whole 5-LED frame (120 bits) in RMT memory; refills got delayed by WiFi and the bar dropped frames
+    channel_colors: BRG
     pin: GPIO3
     num_leds: 5
     name: "Printer Light Bar"
