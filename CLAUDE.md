@@ -45,12 +45,14 @@ Decisions so far:
 - LM2596 / Mini-360 / ESP sit on pin headers; only traces under them. Custom parts in
   pcb/lib/envmon.* (LM2596 43.5x21.2, holes 1.5 from corners; Mini-360 12x18, holes 0.8
   from corners; Super Mini rows 15.24; all measured).
-- Unverified: DC-005 pin positions (KiCad generic BarrelJack_Horizontal); JST-XH side-entry
-  housing height (front cut-outs assume ~7 mm).
+- As built (rev 1): the DC-005 fits the generic BarrelJack_Horizontal pads but its face
+  sits ~1 mm past the footprint (it overhangs the board edge by ~1 mm). The JST-XH side-entry housings end ~2 mm short of the footprint's front edge
+  (plugs reach through the 3 mm of clearance + wall). Still unverified: XH housing height
+  (front cut-outs assume ~7 mm).
 - Enclosure: base + lid, plain box (no bosses outside the walls). Board sits on 4 base
   standoffs at its holes; lid has 4 posts down onto the board at the same holes, M3
   heat-set insert in each tip. 4x M3x12 from under the base (heads flush) clamp base,
-  board and lid together, so the board is loose with the lid off. 1 mm board-to-wall clearance.
+  board and lid together, so the board is loose with the lid off. 1.25 mm board-to-wall clearance.
   Mounting: 4 floor bosses on a 70x32 rectangle (board frame (5,12)-(75,44), clear of all THT
   pads), M3 heat-set insert pressed in from inside on a 1 mm shoulder, screw from below.
   DHT22 holder for the bare AM2302 (slides in from the top, cable out the bottom, M3 ears).
