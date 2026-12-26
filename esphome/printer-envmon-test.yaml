@@ -6,7 +6,7 @@
 #
 # Pin map (pcb/esphome-klipper-envmon.kicad_sch):
 #   GPIO0  exhaust fan, 12 V, PWM through Q2 (IRLB8721), barrel jack J5
-#   GPIO1  Pi fans, 24 V, on/off through Q1, J2
+#   GPIO1  Pi fans, 2x 12 V in series on 24 V, on/off through Q1, J2
 #   GPIO3  LED bar data (24 V WS2811-type strip), J3
 #   GPIO4  DHT22 (external, 10k pull-up on the board), J4
 substitutions:

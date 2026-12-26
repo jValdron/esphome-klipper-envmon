@@ -3,7 +3,7 @@
 Environmental monitor and fan controller for an Ender 3 S1 enclosure running Klipper. It replaces a hand-wired ESP8266 + relay box with a single custom board. An ESP32-C3 Super Mini runs [ESPHome](https://esphome.io/) and handles:
 
 - a **12 V exhaust fan**, with variable speed (filtered PWM through a MOSFET)
-- the **24 V Raspberry Pi fans**, switched by a MOSFET (it replaces the old relay)
+- the **Raspberry Pi fans** (two 12 V fans in series on 24 V), switched by a MOSFET (it replaces the old relay)
 - the **24 V addressable LED bar**
 - an external **DHT22** for chamber temperature and humidity, plus the ESP's own temperature
 
@@ -32,7 +32,7 @@ The KiCad 10 project is in [`pcb/`](pcb/) ([schematic](docs/esphome-klipper-envm
 | R3, R4, R6 | 3 | 10 kΩ, 0805 | gate pull-downs (R3, R4), DHT22 pull-up (R6) |
 | R5 | 1 | 33 Ω, 0805 | LED data (series, protects GPIO3; 330 Ω stopped the bar reading data) |
 | J1 | 1 | JST-XH 2, right angle (S2B-XH-A) | 24 V in: 1 +24V, 2 GND |
-| J2 | 1 | JST-XH 3, right angle (S3B-XH-A) | Pi fans: 1 +24V, 2–3 switched return |
+| J2 | 1 | JST-XH 3, right angle (S3B-XH-A) | Pi fans (2× 12 V in series): 1 +24V, 2–3 switched return |
 | J3 | 1 | JST-XH 3, right angle (S3B-XH-A) | LED bar: 1 +24V, 2 DATA, 3 GND |
 | J4 | 1 | JST-XH 3, right angle (S3B-XH-A) | DHT22: 1 DATA, 2 3V3, 3 GND (not the usual order) |
 | J5 | 1 | DC-005 5.5 × 2.1 jack | exhaust fan: centre +12V, sleeve = filtered return (**not GND**) |
