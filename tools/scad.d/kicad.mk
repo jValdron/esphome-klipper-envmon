@@ -7,10 +7,15 @@
 #   make pcb          regenerate scad/pcb/ from the boards
 #   make verify       also fails if a committed scad/pcb/<board>.scad is stale
 #   make fab          masks and fab files for making the boards, in fab/<board>/
+#   make gerber       Gerbers + drill files to order the boards, fab/<board>-gerber.zip
 #   make print        print the fab sheets, asking before each one (paper to load);
-#                     make print-steps / print-transfer / print-transparency for one
+#                     make print-steps / -transfer / -transparency / -assembly for one
+#   make assembly     the assembly sheet alone, fab/<board>/<board>-assembly.pdf
+#                     (python3 and rsvg-convert only)
 #   make placement    component placement drawing(s) for the assembly guide,
 #                     docs/<board>-placement.svg (committed; needs KiCad's pcbnew)
+#   make docs         README images and BOM per board: schematic SVG, 3D renders,
+#                     copper views, BOM CSV, placement drawing (committed)
 #
 # scad/pcb/<board>.scad is committed: it's plain numbers, so the parts build
 # without KiCad and its diff shows what moved on the board. The STL comes from
@@ -47,6 +52,7 @@ FAB_PRINT_OPTS              ?= -o media=$(if $(filter a4,$(FAB_PAPER)),A4,Letter
 FAB_PRINT_TRANSFER_OPTS     ?= -o InputSlot=Manual -o MediaType=THICK -o Resolution=600dpi -o brlaserEconomode=False
 FAB_PRINT_TRANSPARENCY_OPTS ?= -o InputSlot=Manual -o MediaType=THIN -o Resolution=600dpi -o brlaserEconomode=False
 FAB_PRINT_STEPS_OPTS        ?= -o InputSlot=Tray1 -o MediaType=PLAIN
+FAB_PRINT_ASSEMBLY_OPTS     ?= $(FAB_PRINT_STEPS_OPTS)
 LP                          ?= lp
 RSVG_CONVERT   ?= rsvg-convert
 # `make placement` output (docs/<board>-placement.svg, -back.svg if parts sit on
@@ -54,12 +60,16 @@ RSVG_CONVERT   ?= rsvg-convert
 PLACEMENT_DIR  ?= docs
 KICAD_PYTHON   ?= $(PYTHON)
 
+# `make docs` output (README images and BOM, committed)
+DOCS_DIR       ?= docs
+
 KICAD2SCAD := $(PYTHON) -I $(SCAD_TOOLS)/kicad2scad.py
 FABSHEETS  := $(PYTHON) -I -B $(SCAD_TOOLS)/fabsheets.py   # -B: no __pycache__ in tools/
+ASSEMBLY   := $(PYTHON) -I -B $(SCAD_TOOLS)/assembly.py
 PCB_SCADS  := $(PCB_BOARDS:%=$(PCB_OUT)/%.scad)
 PCB_STLS   := $(PCB_BOARDS:%=$(PCB_OUT)/%.stl)
 
-.PHONY: pcb placement fab print print-steps print-transfer print-transparency verify-pcb list-pcb clean-pcb
+.PHONY: pcb placement docs fab assembly gerber print print-steps print-transfer print-transparency print-assembly verify-pcb list-pcb clean-pcb
 
 pcb: $(PCB_SCADS) $(PCB_STLS)
 all: pcb
@@ -92,6 +102,17 @@ $(PLACEMENT_DIR)/%-placement.svg: $(PCB_DIR)/%.kicad_pcb $(SCAD_TOOLS)/placement
 	$(KICAD_PYTHON) -I -B $(SCAD_TOOLS)/placement.py --kicad-cli $(KICAD_CLI) $< $@ >/dev/null 2>build/placement.log \
 	  || { cat build/placement.log; exit 1; }
 
+# README images and BOM, per board (tools/docs.py says what each file is):
+# <board>-schematic.svg, -3d.png, -top.png, -bottom.png, -copper-top.svg /
+# -copper-bottom.svg (sides with copper), -bom.csv, plus the placement
+# drawing. Committed: rerun and commit them with every board or schematic
+# change, so the README shows the board as it is.
+DOCS_STAMPS := $(PCB_BOARDS:%=$(DOCS_DIR)/%-bom.csv)
+docs: placement $(DOCS_STAMPS)
+$(DOCS_DIR)/%-bom.csv: $(PCB_DIR)/%.kicad_pcb $(wildcard $(PCB_DIR)/*.kicad_sch) $(SCAD_TOOLS)/docs.py
+	@command -v $(KICAD_CLI) >/dev/null || { echo "$(KICAD_CLI) not found (install KiCad or set KICAD_CLI)"; exit 1; }
+	$(PYTHON) -I -B $(SCAD_TOOLS)/docs.py --kicad-cli $(KICAD_CLI) $< $(DOCS_DIR)
+
 # Masks for making the board at home, plus the files for a CNC or a fab house.
 # Not committed (fab/ is ignored): they're plots of the board, made on demand.
 #
@@ -109,6 +130,8 @@ $(PLACEMENT_DIR)/%-placement.svg: $(PCB_DIR)/%.kicad_pcb $(SCAD_TOOLS)/placement
 #                                  toner transfer paper, solder masks + drill
 #                                  map (a symbol per size) on one transparency
 #   <board>-steps.pdf              the making-it checklist for this board
+#   <board>-assembly.pdf           where each part goes, in soldering order
+#                                  (tools/assembly.py; also `make assembly`)
 #
 # Each PDF is 1:1 and includes the outline, for lining the layers up: print
 # at actual size. Each is drawn to be laid printed side down on its own face
@@ -133,19 +156,56 @@ fab-%: $(PCB_DIR)/%.kicad_pcb
 	echo "$$out/$*.drl, $$out/$*-drl_map.pdf"; plot drill --format excellon --generate-map --map-format pdf -o $$out/ $<; \
 	echo "$$out/ (Gerbers)"; plot gerbers --check-zones -l $$(echo $$layers | tr ' ' ,),Edge.Cuts -o $$out/ $<; \
 	$(FABSHEETS) --paper $(FAB_PAPER) $< $$svgs $$out/$*.drl $$out/$* >/dev/null; \
+	$(ASSEMBLY) --paper $(FAB_PAPER) $< $$out/$* >/dev/null; \
 	if command -v $(RSVG_CONVERT) >/dev/null; then \
-	  for k in transfer transparency steps; do \
+	  for k in transfer transparency steps assembly; do \
 	    pages=$$(ls $$out/$*-$$k-*.svg 2>/dev/null | sort -V); [ -n "$$pages" ] || continue; \
 	    echo "$$out/$*-$$k.pdf"; $(RSVG_CONVERT) -f pdf -o $$out/$*-$$k.pdf $$pages; rm $$pages; \
 	  done; \
-	else ls $$out/$*-transfer-*.svg $$out/$*-transparency-*.svg $$out/$*-steps-*.svg 2>/dev/null; \
+	else ls $$out/$*-transfer-*.svg $$out/$*-transparency-*.svg $$out/$*-steps-*.svg $$out/$*-assembly-*.svg 2>/dev/null; \
 	  echo "WARNING: $(RSVG_CONVERT) not found: print sheets left as SVG (install librsvg for PDFs; print SVGs at 100 %)"; fi
 
+# The assembly sheet alone (part of `make fab` too): needs no kicad-cli.
+assembly: $(PCB_BOARDS:%=assembly-%)
+assembly-%: $(PCB_DIR)/%.kicad_pcb
+	@set -e; out=$(FAB_DIR)/$*; mkdir -p $$out; rm -f $$out/$*-assembly.pdf; \
+	$(ASSEMBLY) --paper $(FAB_PAPER) $< $$out/$* >/dev/null; \
+	pages=$$(ls $$out/$*-assembly-*.svg | sort -V); \
+	if command -v $(RSVG_CONVERT) >/dev/null; then \
+	  echo "$$out/$*-assembly.pdf"; $(RSVG_CONVERT) -f pdf -o $$out/$*-assembly.pdf $$pages; rm $$pages; \
+	else echo "$$pages"; echo "WARNING: $(RSVG_CONVERT) not found: sheet left as SVG (install librsvg for a PDF)"; fi
+
+# Gerbers and drill files to order a board from a fab house, zipped:
+# fab/<board>-gerber.zip (the files are in fab/<board>-gerber/ too). The
+# settings most fab houses ask for: Protel extensions (.gbl, .gts, .gm1, ...),
+# no X2 attributes or netlist, mask subtracted from silkscreen, zones refilled,
+# Excellon in mm with plated and non-plated holes in separate files, oval holes
+# as slots. Copper: the sides `make fab` plots (a single-sided board stays one
+# layer) plus inner layers; mask, silkscreen and paste on both sides.
+# Runs DRC first (errors only, with the board's own rules) and stops on a
+# violation: GERBER_DRC=0 skips it.
+GERBER_DRC ?= 1
+gerber: $(PCB_BOARDS:%=gerber-%)
+gerber-%: $(PCB_DIR)/%.kicad_pcb
+	@command -v $(KICAD_CLI) >/dev/null || { echo "$(KICAD_CLI) not found (install KiCad or set KICAD_CLI)"; exit 1; }
+	@set -e; out=$(FAB_DIR)/$*-gerber; rm -rf $$out $$out.zip; mkdir -p $$out build; log=build/kicad-cli.log; : >$$log; \
+	plot() { $(KICAD_CLI) pcb "$$@" >>$$log 2>&1 || { cat $$log; exit 1; }; }; \
+	if [ "$(GERBER_DRC)" != 0 ]; then \
+	  $(KICAD_CLI) pcb drc --severity-error --exit-code-violations -o build/$*-drc.rpt $< >>$$log 2>&1 \
+	    || { cat build/$*-drc.rpt; echo "$*: DRC errors (above, build/$*-drc.rpt): fix them, or GERBER_DRC=0 to plot anyway"; exit 1; }; \
+	fi; \
+	plot export gerbers --no-x2 --no-netlist --subtract-soldermask --check-zones --precision 6 \
+	  -l $$($(KICAD2SCAD) --gerber-layers $< | tr ' ' ,) -o $$out/ $<; \
+	plot export drill --format excellon --excellon-units mm --excellon-zeros-format decimal \
+	  --excellon-oval-format alternate --drill-origin absolute --excellon-separate-th -o $$out/ $<; \
+	(cd $$out && $(PYTHON) -I -m zipfile -c ../$*-gerber.zip *); \
+	echo "$$out.zip: $$(cd $$out && ls | tr '\n' ' ')"
+
 # Rebuild the sheets, then print them: one with print-steps / print-transfer /
-# print-transparency, all three with print. Each asks first, so the right
+# print-transparency / print-assembly, all four with print. Each asks first, so the right
 # paper can be loaded (Enter = print, s = skip, q = stop); FAB_PRINT_YES=1
 # doesn't ask.
-FAB_SHEETS := steps transfer transparency
+FAB_SHEETS := steps transfer transparency assembly
 define FAB_PRINT_SH
 ask() { [ -z "$(FAB_PRINT_YES)" ] || return 0; printf '\n%s\n  [Enter] print, [s] skip, [q] quit: ' "$$1"; \
   read a </dev/tty || exit 1; case "$$a" in q*) exit 0;; s*) return 1;; esac; }; \
@@ -156,6 +216,7 @@ sheet() { for b in $(PCB_BOARDS); do \
     steps)        n=1; opts="$(FAB_PRINT_STEPS_OPTS)"; msg="checklist: plain paper";; \
     transfer)     n=1; opts="$(FAB_PRINT_TRANSFER_OPTS)"; msg="TONER TRANSFER sheet: load transfer paper (label backing: the shiny side is printed)";; \
     transparency) n=1; opts="$(FAB_PRINT_TRANSPARENCY_OPTS)"; msg="TRANSPARENCY sheet: load a laser transparency";; \
+    assembly)     n=1; opts="$(FAB_PRINT_ASSEMBLY_OPTS)"; msg="assembly sheet: plain paper";; \
   esac; \
   if ask "$$b, $$msg"; then \
     echo "$(LP) $(if $(FAB_PRINTER),-d $(FAB_PRINTER) )-n $$n $(FAB_PRINT_OPTS) $$opts $$f"; \

@@ -1,9 +1,9 @@
 # Changes here will be overwritten by Copier; NEVER EDIT MANUALLY
-_commit: v0.2.13
+_commit: v0.2.19
 _src_path: gh:jValdron/copier-kicad-scad
 author_name: Jason Valdron
 description: A circuit board (KiCad) and its 3D-printed enclosure (OpenSCAD).
-fab: Home-made (etched / milled), single-sided first; may be sent to a fab later
+fab: Ordered from a fab house, two-sided (rev 1 was home-etched, single-sided)
 github_owner: jValdron
 include_example: false
 layout: single

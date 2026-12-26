@@ -49,29 +49,75 @@ include <pcb/<board>.scad>   // include, not use: the variables are the point
 | `<board>-transfer.pdf` | Print sheet for toner transfer paper: copper and silkscreen (plus a spare of each when they fit), a cut template and a ruler on one page. |
 | `<board>-transparency.pdf` | Print sheet for a laser transparency: two solder masks per face to stack (toner leaks UV) and a 1:1 drill map (a symbol per hole size, with the legend). |
 | `<board>-steps.pdf` | The making-it checklist for this board (its faces, size and drill sizes), with blanks to log the settings that worked. |
+| `<board>-assembly.pdf` | The assembly sheet: where each part goes and in what order (below). |
 | `<board>-outline.svg` | Edge.Cuts only, for cutting the board out (laser, CNC, scribing). |
 | `<board>.drl`, `<board>-drl_map.pdf` | Excellon drill file; the map lists hole sizes for hand drilling. |
-| `*.gbl`, `*.gbs`, `*.gto`, `*.gm1`, ... | Gerbers, for isolation milling (FlatCAM, ...) or a fab house. |
+| `*.gbl`, `*.gbs`, `*.gto`, `*.gm1`, ... | Gerbers of these layers, for isolation milling (FlatCAM, ...). To order a board, use `make gerber` (below). |
 
 - `FAB_PAPER=a4` for A4 sheets (default `letter`). The sheets need `rsvg-convert` (librsvg) for PDF; without it they stay SVG pages (`<board>-transfer-1.svg`, ...).
-- `make print` rebuilds the sheets and prints them (checklist, transfer, transparency) with `lp`, asking before each; `print-steps`, `print-transfer`, `print-transparency` print one, so the right paper can be loaded. Defaults to a Brother HL-L2320D on brlaser (transfer paper and transparencies in the manual slot); another printer goes in `parts.mk`: `FAB_PRINTER` (empty = lp's default), `FAB_PRINT_OPTS` (every sheet; default sets the paper and `print-scaling=none`), `FAB_PRINT_{STEPS,TRANSFER,TRANSPARENCY}_OPTS` (paper type, slot, resolution: `lpoptions -p <printer> -l` lists them).
+- `make print` rebuilds the sheets and prints them (checklist, transfer, transparency, assembly) with `lp`, asking before each; `print-steps`, `print-transfer`, `print-transparency`, `print-assembly` print one, so the right paper can be loaded. Defaults to a Brother HL-L2320D on brlaser (transfer paper and transparencies in the manual slot); another printer goes in `parts.mk`: `FAB_PRINTER` (empty = lp's default), `FAB_PRINT_OPTS` (every sheet; default sets the paper and `print-scaling=none`), `FAB_PRINT_{STEPS,TRANSFER,TRANSPARENCY,ASSEMBLY}_OPTS` (paper type, slot, resolution: `lpoptions -p <printer> -l` lists them).
 - Printing 1:1: keep `print-scaling=none` (without it CUPS shrinks the page to the printable area, ~96 %), and use an open driver (brlaser for Brother): Brother's own Linux drivers always shrink the page to their margins, whatever the options. Measure the ruler on the first print from a new setup.
 - A printer can drop a job it can't do without any error: nothing prints, the Ready light blinks, CUPS reports it completed. On the Brother, `MediaType=TRANS` and `Resolution=1200x600dpi` do that. Try a new option on plain paper before loading transfer paper or a transparency.
 - The PDFs are 1:1 and each includes the board outline, for lining the layers up. Print at actual size (not "fit to page") and measure the outline before using a print.
 - Each sheet is drawn to go printed side down on its own face of the board (toner transfer, or UV film toner side to the board): bottom layers come out as seen from the top, top layers mirrored. Don't mirror them again.
+
+### Ordering from a fab house
+
+`make gerber` writes `fab/<board>-gerber.zip` for each board (its files are in `fab/<board>-gerber/` too): upload the zip as-is.
+
+- It holds the Gerbers (Protel extensions, no X2 attributes or netlist, mask subtracted from silkscreen), a job file and the Excellon drill files in mm, with plated and non-plated holes in separate files (`-PTH.drl`, `-NPTH.drl`). Those are the settings most fab houses ask for.
+- Layers: the copper sides that `make fab` plots (a single-sided board stays one layer), plus any inner layers. Mask, silkscreen and paste come on both sides, even when empty.
+- DRC runs first (errors only, against the board's own rules) and stops the board on any violation, unrouted nets included. `GERBER_DRC=0` skips the check (only for a board you know is incomplete).
+- The home-fab rules are looser than any fab house needs, so a board that passes them will pass theirs. Check the house's minimum drill, track and clearance anyway when tightening the rules for a fab board, and choose the layer count, thickness and finish on their order form.
+- Open the zip in the fab house's Gerber viewer (or `gerbview`) before you order.
+
+## Assembly sheet
+
+`make fab` (or `make assembly` alone, without `kicad-cli`) writes `fab/<board>/<board>-assembly.pdf`, one page to keep on the bench: the board with every part outlined and labelled, a black dot on each with the number of the step it is soldered in, and the numbered checklist. Each step is one group of parts (wire links, resistors, diodes, capacitors, ICs, sockets, transistors, LEDs, electrolytics, relays, headers, connectors), lowest first, SMD before through-hole, each face named when parts sit on both. Each step gives the parts by value, and for polarised parts each one's pad 1 and its net ("D1 1N5819: pad 1 on +24V"), with pad 1 filled on the drawing. Then the meter checks between the power nets and GND, and the parts that go in after them: modules on headers (their header strips are soldered in their own step) and ICs in sockets.
+
+The groups come from the reference prefix and the footprint. Two optional footprint fields steer it, like `Height`:
+
+- `Assembly_Note`: printed after the part ("33 Ω, not 330 Ω: the LED bar ignores data through 330").
+- `Assembly_Step`: the part's group instead of the guessed one, by key (`resistors`, `connectors`, `modules`...; `tools/assembly.py` lists them), `later` to fit it after the checks, or any other name for a step of its own.
+
+Parts marked DNP are listed as not fitted. Check the sheet against the board before soldering: a part in the wrong group (a module that's really an IC, a part with an unusual reference prefix) gets a field.
 
 ## Assembly guide
 
 Once a board is real, `docs/ASSEMBLY.md` says how to build the device, a page or two, in the order the work happens:
 
 1. What to have besides the board and the printed parts (fasteners, inserts, crimp housings).
-2. Soldering, lowest parts first, opening with the placement drawing. Name each polarity the way the drawing shows it (square pad = pin 1: diode cathode, MOSFET gate...).
+2. Soldering: point to the assembly sheet (above) for the order, and add only what it can't know: which way a part faces the case, a part to keep low for the lid, a value easy to mix up (better as an `Assembly_Note`). Open with the placement drawing, and name each polarity the way the drawing shows it (square pad = pin 1: diode cathode, MOSFET gate...).
 3. First power-up: meter checks for shorts, then set any adjustable regulator **before** the MCU or anything voltage-sensitive goes on. When a step can kill a part, put it in a `> [!WARNING]` before the step that would do it, not only at the step.
 4. Firmware: first flash, then a check of each output with no load plugged in.
 5. Wiring the leads: a pin-by-pin table per connector, and anything that isn't the obvious order.
 6. The enclosure: inserts, board in, screws, mounting.
 
 `make placement` draws `docs/<board>-placement.svg` from the board: the component side in black and white, one label per part (`R3 10k`, `Q1 IRLB8721`), the fab layer's duplicate references dropped, values moved off other labels, on a white background (dark themes) at 800 px wide (`<board>-placement-back.svg` too when parts sit on the bottom). It needs KiCad's Python module (`pcbnew`; `KICAD_PYTHON` if it isn't `python3`'s). Commit the SVG with the guide and rerun after moving parts. Put it in the guide with `<img src="<board>-placement.svg" alt="Component placement" width="100%">`.
+
+## Documentation
+
+Every board is documented in the README from the start, and the docs move with the board: a board or schematic change isn't done until its docs are regenerated and committed with it.
+
+`make docs` writes, per board, into `docs/`:
+
+| File | What |
+|---|---|
+| `<board>-schematic.svg` | The schematic, white background (one more SVG per sub-sheet) |
+| `<board>-3d.png` | 3D render of the assembled board at an angle, front edge towards you: the README's main picture |
+| `<board>-top.png`, `-bottom.png` | The same, flat, from above and below (all three cropped to the board with Pillow) |
+| `<board>-copper-top.svg`, `-copper-bottom.svg` | Copper of the sides that carry it; the bottom as seen from below |
+| `<board>-bom.csv` | Bill of materials: one row per value and footprint, with quantities (mounting holes left out) |
+| `<board>-placement.svg` | The placement drawing (`make placement`, above) |
+
+The README has a section per board with:
+
+1. A line on what the board does and how it is made (home-etched or fab, sides).
+2. The 3D render, then links to the flat top and bottom ones (show the bottom one when parts sit there).
+3. Links to the schematic, the copper views and the BOM.
+4. A parts table: reference, part (an orderable name or part number), notes (polarity, what to measure first, what's placeholder).
+
+Renders use KiCad's installed 3D models: a project footprint without one shows its pads only. Say so in the README when it matters (placeholder footprints).
 
 ## Schematic
 
@@ -86,7 +132,7 @@ The schematic is for people to read (and gets exported to the docs), so draw it 
 
 ## Board design
 
-- Fab: Home-made (etched / milled), single-sided first; may be sent to a fab later.
+- Fab: Ordered from a fab house, two-sided (rev 1 was home-etched, single-sided).
 - Single-sided boards: copper on **B.Cu** only, through-hole parts on the front, SMD parts on B.Cu. `<board>.kicad_dru` makes DRC flag F.Cu copper and vias; use a wire jumper (a 2-pad footprint) where a track has to cross.
 - Home-fab design rules (in `<board>.kicad_pro`): 0.4 mm min clearance and track (0.6 mm default track), 0.8 mm min drill, 0.5 mm copper-to-edge. Keep them generous until a fab house is chosen; tighten in Board Setup when sending boards out.
 - Keep the outline on Edge.Cuts as closed shapes; arcs are fine. Draw it before placing parts, and set the board origin anywhere: the bridge measures from the outline.
