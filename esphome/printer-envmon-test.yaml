@@ -1,12 +1,19 @@
 # Test device for bringing up the new board (pcb/) while printer-envmon0 (the
-# ESP8266 build) stays in service. Same config as printer-envmon0.yaml, under
-# its own name, IP (10.1.40.34) and API key (in the dashboard's secrets.yaml as printer_envmon_test__encryption_key).
+# ESP8266 build) stays in service. Same config as printer-envmon0.yaml except the
+# exhaust fan, which here is set up for the LC filter (L1 220 uH + C1 100 uF,
+# rev 2 board or wired into the fan lead on rev 1): 40 kHz PWM, ramped duty.
+# Without the filter the fan gets raw 40 kHz PWM. It has its own name, IP (10.1.40.34) and API key (in the dashboard's secrets.yaml as printer_envmon_test__encryption_key).
 #
 # Pin map (pcb/esphome-klipper-envmon.kicad_sch):
 #   GPIO0  exhaust fan, 12 V, PWM through Q2 (IRLB8721), barrel jack J5
 #   GPIO1  Pi fans, 24 V, on/off through Q1, J2
 #   GPIO3  LED bar data (24 V WS2811-type strip), J3
 #   GPIO4  DHT22 (external, 10k pull-up on the board), J4
+substitutions:
+  # Lowest duty the fan keeps turning at. 0.6 was measured without the filter:
+  # measure it again with L1 + C1, smooth DC may go lower.
+  exhaust_min_duty: "0.6"
+
 esphome:
   name: printer-envmon-test
   friendly_name: Printer Envmon Test
@@ -41,49 +48,56 @@ web_server:
 prometheus:
 
 globals:
-  - id: exhaust_target # last speed asked for, 0..1
+  - id: exhaust_target # duty to settle at, 0..1
     type: float
     initial_value: "0"
-  - id: exhaust_running
-    type: bool
-    initial_value: "false"
+  - id: exhaust_duty # duty right now, ramped toward the target
+    type: float
+    initial_value: "0"
+  - id: exhaust_kick_ms # full-speed time left to get the fan turning
+    type: int
+    initial_value: "0"
 
 output:
   - platform: ledc
     id: exhaust_pwm
     pin: GPIO0
-    frequency: 1000 Hz # like the dimmer it came with; try 100-500 Hz if it hums
-    min_power: 0.6 # measured: below ~60% duty the fan stalls, so speed 1-100% maps to 60-100% duty
-    zero_means_zero: true
+    frequency: 40000 Hz # above hearing; L1 + C1 smooth it into DC for the fan
 
-  # What the fan drives. Starting from off below 50% speed, run at full speed
-  # for 1.5 s first (50% duty is not enough to spin it up), then settle low.
+  # Speed 1-100% maps to exhaust_min_duty-100% duty; from off, spin up at full
+  # speed first. This only sets the goal: the interval below moves the duty.
   - platform: template
     id: exhaust_level
     type: float
     write_action:
       - lambda: |-
-          id(exhaust_target) = state;
+          const float min_duty = ${exhaust_min_duty};
           if (state <= 0.0f) {
-            id(exhaust_kick).stop();
-            id(exhaust_running) = false;
-            id(exhaust_pwm).set_level(0.0f);
-          } else if (!id(exhaust_running) && state < 0.5f) {
-            id(exhaust_running) = true;
-            id(exhaust_pwm).set_level(1.0f);
-            id(exhaust_kick).execute();
-          } else if (!id(exhaust_kick).is_running() || state >= 0.5f) {
-            id(exhaust_kick).stop();
-            id(exhaust_running) = true;
-            id(exhaust_pwm).set_level(state);
+            id(exhaust_target) = 0.0f;
+            id(exhaust_kick_ms) = 0;
+          } else {
+            if (id(exhaust_target) <= 0.0f)
+              id(exhaust_kick_ms) = 1500;
+            id(exhaust_target) = min_duty + (1.0f - min_duty) * state;
           }
 
-script:
-  - id: exhaust_kick
-    mode: restart
+# Ramp the duty, 0 to 100% in 0.5 s. Never step it: a jump surges into C1
+# through L1 and can pull the 12 V rail down far enough to reset the ESP.
+interval:
+  - interval: 10ms
     then:
-      - delay: 1500ms
-      - lambda: id(exhaust_pwm).set_level(id(exhaust_target));
+      - lambda: |-
+          const float step = 0.02f;
+          const float goal = id(exhaust_kick_ms) > 0 ? 1.0f : id(exhaust_target);
+          float duty = id(exhaust_duty);
+          if (duty == goal) {
+            if (id(exhaust_kick_ms) > 0)
+              id(exhaust_kick_ms) -= 10;
+            return;
+          }
+          duty = duty < goal ? std::min(duty + step, goal) : std::max(duty - step, goal);
+          id(exhaust_duty) = duty;
+          id(exhaust_pwm).set_level(duty);
 
 fan:
   - platform: speed

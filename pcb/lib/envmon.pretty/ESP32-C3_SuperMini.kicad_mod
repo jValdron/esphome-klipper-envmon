@@ -15,7 +15,7 @@
 		(uuid "ad7e0508-42ed-4235-9740-3f32797042da")
 		(effects (font (size 1 1) (thickness 0.15)))
 	)
-	(property "Height" "6.5"
+	(property "Height" "15"
 		(at 0 0 0)
 		(layer "F.Fab")
 		(hide yes)

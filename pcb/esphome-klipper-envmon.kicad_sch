@@ -4,8 +4,518 @@
 	(generator_version "9.0")
 	(uuid "6b1f3c4e-2d0a-4c55-9f0e-1a7c3e9b2d41")
 	(paper "A4")
-	(title_block (title "Printer environmental monitor") (comment 1 "ESP32-C3 Super Mini, 24 V in, 2 fan outputs, WS2811 LEDs, DHT22"))
+	(title_block (rev "2") (title "Printer environmental monitor") (comment 1 "ESP32-C3 Super Mini, 24 V in, 2 fan outputs, WS2811 LEDs, DHT22"))
 	(lib_symbols
+	(symbol "Device:C"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0.254)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "C"
+			(at 0.635 2.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "C"
+			(at 0.635 -2.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 0.9652 -3.81 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "cap capacitor"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "C_*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "C_0_1"
+			(polyline
+				(pts
+					(xy -2.032 0.762) (xy 2.032 0.762)
+				)
+				(stroke
+					(width 0.508)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -2.032 -0.762) (xy 2.032 -0.762)
+				)
+				(stroke
+					(width 0.508)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "C_1_1"
+			(pin passive line
+				(at 0 3.81 270)
+				(length 2.794)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 0 -3.81 90)
+				(length 2.794)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+	(symbol "Device:L"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 1.016)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "L"
+			(at -1.27 0 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "L"
+			(at 1.905 0 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Inductor"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "inductor choke coil reactor magnetic"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "Choke_* *Coil* Inductor_* L_*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "L_0_1"
+			(arc
+				(start 0 2.54)
+				(mid 0.6323 1.905)
+				(end 0 1.27)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(arc
+				(start 0 1.27)
+				(mid 0.6323 0.635)
+				(end 0 0)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(arc
+				(start 0 0)
+				(mid 0.6323 -0.635)
+				(end 0 -1.27)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(arc
+				(start 0 -1.27)
+				(mid 0.6323 -1.905)
+				(end 0 -2.54)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "L_1_1"
+			(pin passive line
+				(at 0 3.81 270)
+				(length 1.27)
+				(name "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 0 -3.81 90)
+				(length 1.27)
+				(name "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+	(symbol "Device:C_Polarized"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0.254)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "C"
+			(at 0.635 2.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "C_Polarized"
+			(at 0.635 -2.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 0.9652 -3.81 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Polarized capacitor"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "cap capacitor"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "CP_*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "C_Polarized_0_1"
+			(rectangle
+				(start -2.286 0.508)
+				(end 2.286 1.016)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -1.778 2.286) (xy -0.762 2.286)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -1.27 2.794) (xy -1.27 1.778)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(rectangle
+				(start 2.286 -0.508)
+				(end -2.286 -1.016)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+		)
+		(symbol "C_Polarized_1_1"
+			(pin passive line
+				(at 0 3.81 270)
+				(length 2.794)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 0 -3.81 90)
+				(length 2.794)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
 	(symbol "Connector_Generic:Conn_01x02"
 			(pin_names
 				(offset 1.016)
@@ -2368,6 +2878,97 @@
 	)
 	(rectangle (start 15.24 17.78) (end 160.02 62.23) (stroke (width 0) (type dash)) (fill (type none)) (uuid "02e642d7-2bbf-4a40-9edf-4cd2b1198e4b"))
 	(text "Power: 24 V in -> 12 V (exhaust fan) -> 5 V (ESP)" (exclude_from_sim no) (at 17.78 21.59 0) (effects (font (size 1.524 1.524) (bold yes)) (justify left bottom)) (uuid "89eb32e5-2e2e-4bd1-a929-e2c8cd52f399"))
+	(symbol (lib_id "Device:C") (at 173.99 41.91 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "ee670380-e315-46c0-8697-da97554dfef5")
+		(property "Reference" "C2" (at 176.53 40.64 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Value" "100nF" (at 176.53 43.18 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder" (at 173.99 41.91 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 173.99 41.91 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "ebc068b7-dc89-4f4f-a77f-3b3e7e76d050"))
+		(pin "2" (uuid "707d9f71-5dfc-42f9-9465-d7aa7e110940"))
+		(instances (project "esphome-klipper-envmon" (path "/6b1f3c4e-2d0a-4c55-9f0e-1a7c3e9b2d41" (reference "C2") (unit 1))))
+	)
+	(wire (pts (xy 173.99 38.1) (xy 173.99 36.83)) (stroke (width 0.1524) (type default)) (uuid "8aa3e8f3-32a6-4d79-9196-440f56e2d8d8"))
+	(wire (pts (xy 173.99 45.72) (xy 173.99 46.99)) (stroke (width 0.1524) (type default)) (uuid "c24d397b-a5e2-4c4c-abd0-d518e44a368f"))
+	(symbol (lib_id "power:+3V3") (at 173.99 36.83 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "96212e6d-ab8a-482c-8603-28fbc1898a6e")
+		(property "Reference" "#PWR101" (at 173.99 36.83 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "+3V3" (at 173.99 33.274 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 173.99 36.83 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 173.99 36.83 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "3dbaf52c-a5f6-490d-90c9-22bd4cf487ea"))
+		(instances (project "esphome-klipper-envmon" (path "/6b1f3c4e-2d0a-4c55-9f0e-1a7c3e9b2d41" (reference "#PWR101") (unit 1))))
+	)
+	(symbol (lib_id "power:GND") (at 173.99 46.99 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "e2653392-4a90-4f5b-9c26-7d4e0cd02746")
+		(property "Reference" "#PWR102" (at 173.99 46.99 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "GND" (at 173.99 50.8 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 173.99 46.99 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 173.99 46.99 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "2ff6100c-dead-4c73-b4f1-b1ecf54b07ce"))
+		(instances (project "esphome-klipper-envmon" (path "/6b1f3c4e-2d0a-4c55-9f0e-1a7c3e9b2d41" (reference "#PWR102") (unit 1))))
+	)
+	(symbol (lib_id "Device:C") (at 187.96 41.91 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "ec0d1f6e-4b7c-4580-a566-8ed706fbc5d4")
+		(property "Reference" "C3" (at 190.5 40.64 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Value" "100nF" (at 190.5 43.18 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder" (at 187.96 41.91 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 187.96 41.91 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "f42c86f4-6d4a-4167-9e5d-2e399a92fff2"))
+		(pin "2" (uuid "c0eb130b-6fe9-4030-a5c3-693f228a0c07"))
+		(instances (project "esphome-klipper-envmon" (path "/6b1f3c4e-2d0a-4c55-9f0e-1a7c3e9b2d41" (reference "C3") (unit 1))))
+	)
+	(wire (pts (xy 187.96 38.1) (xy 187.96 36.83)) (stroke (width 0.1524) (type default)) (uuid "10e590ad-11df-408b-956c-83fd19700252"))
+	(wire (pts (xy 187.96 45.72) (xy 187.96 46.99)) (stroke (width 0.1524) (type default)) (uuid "b5bfa73a-1209-423f-92b5-550c7f8ea81e"))
+	(symbol (lib_id "power:+5V") (at 187.96 36.83 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "15e25c00-57f0-4782-a57f-0c9d894ed7ee")
+		(property "Reference" "#PWR103" (at 187.96 36.83 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "+5V" (at 187.96 33.274 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 187.96 36.83 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 187.96 36.83 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "55928137-98a8-4258-9685-c033545ce29f"))
+		(instances (project "esphome-klipper-envmon" (path "/6b1f3c4e-2d0a-4c55-9f0e-1a7c3e9b2d41" (reference "#PWR103") (unit 1))))
+	)
+	(symbol (lib_id "power:GND") (at 187.96 46.99 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "abd3e7a0-8d05-48d6-963e-168e18e9adae")
+		(property "Reference" "#PWR104" (at 187.96 46.99 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "GND" (at 187.96 50.8 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 187.96 46.99 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 187.96 46.99 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "715d3518-77bd-4608-a43e-1745c265d1c2"))
+		(instances (project "esphome-klipper-envmon" (path "/6b1f3c4e-2d0a-4c55-9f0e-1a7c3e9b2d41" (reference "#PWR104") (unit 1))))
+	)
+	(symbol (lib_id "Device:C") (at 119.38 146.05 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "d625423e-fa43-42be-af2c-5a9b823b3f32")
+		(property "Reference" "C4" (at 121.92 144.78 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Value" "100nF" (at 121.92 147.32 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder" (at 119.38 146.05 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 119.38 146.05 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "d830bfd6-51dd-4abf-8410-ad2155f0be16"))
+		(pin "2" (uuid "44c2202a-0b86-439a-920a-0fd2dc7b5fc4"))
+		(instances (project "esphome-klipper-envmon" (path "/6b1f3c4e-2d0a-4c55-9f0e-1a7c3e9b2d41" (reference "C4") (unit 1))))
+	)
+	(wire (pts (xy 119.38 142.24) (xy 119.38 140.97)) (stroke (width 0.1524) (type default)) (uuid "f6204fff-ff57-49b5-8ae9-88f6e10df964"))
+	(wire (pts (xy 119.38 149.86) (xy 119.38 151.13)) (stroke (width 0.1524) (type default)) (uuid "1fccbe6f-57f4-42f0-b08d-5516a3ee0fb6"))
+	(symbol (lib_id "power:+3V3") (at 119.38 140.97 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "1aa0f05a-9545-453a-99ae-d0e208e5939c")
+		(property "Reference" "#PWR105" (at 119.38 140.97 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "+3V3" (at 119.38 137.414 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 119.38 140.97 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 119.38 140.97 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "cb063599-8246-4ec1-835d-92dbef2f1d9f"))
+		(instances (project "esphome-klipper-envmon" (path "/6b1f3c4e-2d0a-4c55-9f0e-1a7c3e9b2d41" (reference "#PWR105") (unit 1))))
+	)
+	(symbol (lib_id "power:GND") (at 119.38 151.13 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "3e42898e-8a19-4794-b12f-3c6b1d212c24")
+		(property "Reference" "#PWR106" (at 119.38 151.13 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "GND" (at 119.38 154.94 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 119.38 151.13 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 119.38 151.13 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "336d5805-9ff1-44c7-b108-226b708aebe6"))
+		(instances (project "esphome-klipper-envmon" (path "/6b1f3c4e-2d0a-4c55-9f0e-1a7c3e9b2d41" (reference "#PWR106") (unit 1))))
+	)
+	(text "U1 plugs into two 1x8 female headers." (exclude_from_sim no) (at 182.88 56.515 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "1bf5d1a5-09c1-4392-ab09-154b04be23b0"))
 	(symbol (lib_id "Connector_Generic:Conn_01x02") (at 27.94 38.1 0) (mirror y) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
 		(uuid "28f71e41-3571-50cc-9199-d3f50f12aa5d")
 		(property "Reference" "J1" (at 27.94 35.56 0) (effects (font (size 1.27 1.27))))
@@ -2628,7 +3229,7 @@
 		(uuid "021290c6-c999-5a37-9399-0415f74a1f81")
 		(property "Reference" "R1" (at 50.8 100.33 90) (effects (font (size 1.27 1.27))))
 		(property "Value" "100" (at 50.8 108.585 90) (effects (font (size 1.27 1.27))))
-		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P2.54mm_Vertical" (at 50.8 104.14 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder" (at 50.8 104.14 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(property "Datasheet" "" (at 50.8 104.14 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(pin "1" (uuid "9c800972-4969-47dc-a0db-3c611a765fbb"))
 		(pin "2" (uuid "5da7bf00-1344-4ec6-af25-6d323bdf91b3"))
@@ -2649,7 +3250,7 @@
 		(uuid "d1ee1200-903f-509d-b0f4-f0b282b136e8")
 		(property "Reference" "R3" (at 60.96 110.49 0) (effects (font (size 1.27 1.27)) (justify left)))
 		(property "Value" "10k" (at 60.96 113.03 0) (effects (font (size 1.27 1.27)) (justify left)))
-		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P2.54mm_Vertical" (at 58.42 111.76 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder" (at 58.42 111.76 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(property "Datasheet" "" (at 58.42 111.76 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(pin "1" (uuid "69155a1f-4c56-4e23-88bc-33628b46ffb4"))
 		(pin "2" (uuid "5ac26342-9a3d-4c33-996e-0e9fef1ebc81"))
@@ -2735,12 +3336,12 @@
 		(instances (project "esphome-klipper-envmon" (path "/6b1f3c4e-2d0a-4c55-9f0e-1a7c3e9b2d41" (reference "#FLG04") (unit 1))))
 	)
 	(rectangle (start 147.32 66.04) (end 271.78 125.73) (stroke (width 0) (type dash)) (fill (type none)) (uuid "78777b17-e256-4f42-a902-6b4fa071731f"))
-	(text "Exhaust fan: 12 V, PWM" (exclude_from_sim no) (at 149.86 69.85 0) (effects (font (size 1.524 1.524) (bold yes)) (justify left bottom)) (uuid "c8b53549-51ec-44bf-a86d-deddf836557a"))
+	(text "Exhaust fan: 12 V, PWM + LC filter" (exclude_from_sim no) (at 149.86 69.85 0) (effects (font (size 1.524 1.524) (bold yes)) (justify left bottom)) (uuid "c8b53549-51ec-44bf-a86d-deddf836557a"))
 	(symbol (lib_id "Device:R") (at 182.88 104.14 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
 		(uuid "d4290dc5-01c4-53c5-abf4-45a24d73be09")
 		(property "Reference" "R2" (at 182.88 100.33 90) (effects (font (size 1.27 1.27))))
 		(property "Value" "100" (at 182.88 108.585 90) (effects (font (size 1.27 1.27))))
-		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P2.54mm_Vertical" (at 182.88 104.14 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder" (at 182.88 104.14 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(property "Datasheet" "" (at 182.88 104.14 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(pin "1" (uuid "d6abb0f3-8152-439c-9c34-07e1535bd7d7"))
 		(pin "2" (uuid "15b9256a-78a3-4fa8-b028-34e980e40e8e"))
@@ -2761,7 +3362,7 @@
 		(uuid "ab65297c-4789-57d3-8e6c-d813b58214ad")
 		(property "Reference" "R4" (at 193.04 110.49 0) (effects (font (size 1.27 1.27)) (justify left)))
 		(property "Value" "10k" (at 193.04 113.03 0) (effects (font (size 1.27 1.27)) (justify left)))
-		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P2.54mm_Vertical" (at 190.5 111.76 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder" (at 190.5 111.76 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(property "Datasheet" "" (at 190.5 111.76 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(pin "1" (uuid "79e5a29b-e321-4ade-874b-53a2f16ed39a"))
 		(pin "2" (uuid "d1ae1dd3-7222-4611-b2b6-4327bd6829b5"))
@@ -2805,27 +3406,23 @@
 		(instances (project "esphome-klipper-envmon" (path "/6b1f3c4e-2d0a-4c55-9f0e-1a7c3e9b2d41" (reference "#PWR16") (unit 1))))
 	)
 	(wire (pts (xy 208.28 99.06) (xy 208.28 93.98)) (stroke (width 0.1524) (type default)) (uuid "b51738b0-7a2f-45ea-8910-46d0595cf448"))
-	(symbol (lib_id "Connector:Barrel_Jack_Switch") (at 248.92 91.44 0) (mirror y) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+	(symbol (lib_id "Connector:Barrel_Jack_Switch") (at 261.62 91.44 0) (mirror y) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
 		(uuid "1541c5f6-a33b-5652-8534-2ac06dcfd822")
-		(property "Reference" "J5" (at 248.92 85.09 0) (effects (font (size 1.27 1.27))))
-		(property "Value" "Exhaust fan 12V" (at 248.92 98.425 0) (effects (font (size 1.27 1.27))))
-		(property "Footprint" "Connector_BarrelJack:BarrelJack_Horizontal" (at 248.92 91.44 0) (effects (font (size 1.27 1.27)) (hide yes)))
-		(property "Datasheet" "" (at 248.92 91.44 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Reference" "J5" (at 261.62 85.09 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "Exhaust fan 12V" (at 261.62 98.425 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "Connector_BarrelJack:BarrelJack_Horizontal" (at 261.62 91.44 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 261.62 91.44 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(pin "1" (uuid "8441d8fe-0a40-447f-91ad-f7a0279b0eb2"))
 		(pin "2" (uuid "1fbb9664-cdb2-4834-b8aa-b9a473cf908a"))
 		(pin "3" (uuid "9bb04837-f44f-437f-9a36-e131338a4eb7"))
 		(instances (project "esphome-klipper-envmon" (path "/6b1f3c4e-2d0a-4c55-9f0e-1a7c3e9b2d41" (reference "J5") (unit 1))))
 	)
-	(no_connect (at 241.3 91.44) (uuid "5c327469-4d6f-48bf-8652-3c84d28d60a0"))
+	(no_connect (at 254 91.44) (uuid "5c327469-4d6f-48bf-8652-3c84d28d60a0"))
 	(wire (pts (xy 208.28 93.98) (xy 226.06 93.98)) (stroke (width 0.1524) (type default)) (uuid "a7b3370d-3b0d-48f7-826c-6d3f0badd09e"))
-	(wire (pts (xy 226.06 93.98) (xy 241.3 93.98)) (stroke (width 0.1524) (type default)) (uuid "394b8132-6f7d-44ab-a02f-a1d798c31981"))
 	(junction (at 226.06 93.98) (diameter 0.9144) (color 0 0 0 0) (uuid "236eca3d-f112-4fba-afa8-7093baea1c94"))
 	(label "FAN_EXH_SW" (at 210.82 93.98 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "83022425-2670-411d-b63c-41dc843fa754"))
 	(wire (pts (xy 226.06 91.44) (xy 226.06 93.98)) (stroke (width 0.1524) (type default)) (uuid "bb778383-b2f4-4f00-bdbc-28b0c2b0cd29"))
 	(wire (pts (xy 226.06 83.82) (xy 226.06 81.28)) (stroke (width 0.1524) (type default)) (uuid "e8c30dc7-af30-47a1-8057-f0ce53d77dc8"))
-	(wire (pts (xy 226.06 81.28) (xy 236.22 81.28)) (stroke (width 0.1524) (type default)) (uuid "4e1dd87a-2b5b-4a04-b5e1-2ce0131f724f"))
-	(wire (pts (xy 236.22 81.28) (xy 236.22 88.9)) (stroke (width 0.1524) (type default)) (uuid "1f854a1f-30d0-4541-9b06-a4b61eb43936"))
-	(wire (pts (xy 236.22 88.9) (xy 241.3 88.9)) (stroke (width 0.1524) (type default)) (uuid "301d6d2d-79b2-4435-a31e-241ce278b8a9"))
 	(symbol (lib_id "power:+12V") (at 226.06 81.28 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
 		(uuid "7573b1bc-e349-49eb-aa7f-6ed3e7c091c2")
 		(property "Reference" "#PWR17" (at 226.06 81.28 0) (effects (font (size 1.27 1.27)) (hide yes)))
@@ -2835,14 +3432,46 @@
 		(pin "1" (uuid "673ce993-1a96-443b-9548-afcb56e48309"))
 		(instances (project "esphome-klipper-envmon" (path "/6b1f3c4e-2d0a-4c55-9f0e-1a7c3e9b2d41" (reference "#PWR17") (unit 1))))
 	)
-	(text "J5 sleeve is the switched return,\nnot GND." (exclude_from_sim no) (at 231.14 110.49 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "ff6f1845-e7fc-4b42-b68e-70f824e571bd"))
+	(symbol (lib_id "Device:L") (at 234.95 93.98 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "cefa8440-c381-4d5c-9e34-98d3805abd70")
+		(property "Reference" "L1" (at 234.95 91.44 90) (effects (font (size 1.27 1.27))))
+		(property "Value" "220uH 65125" (at 234.95 96.52 90) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "envmon:L_Toroid_Vertical_L20.0mm_W9.5mm_P9.00mm" (at 234.95 93.98 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 234.95 93.98 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "5fb243fc-83b4-4cee-860e-18cf4ea9b2eb"))
+		(pin "2" (uuid "aef86682-18e9-4600-9c41-dc0bf16454ed"))
+		(instances (project "esphome-klipper-envmon" (path "/6b1f3c4e-2d0a-4c55-9f0e-1a7c3e9b2d41" (reference "L1") (unit 1))))
+	)
+	(symbol (lib_id "Device:C_Polarized") (at 243.84 87.63 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "cb91946e-a32f-4881-9b04-2f952f44c088")
+		(property "Reference" "C1" (at 240.03 86.36 0) (effects (font (size 1.27 1.27)) (justify right)))
+		(property "Value" "100uF 35V" (at 240.03 88.9 0) (effects (font (size 1.27 1.27)) (justify right)))
+		(property "Footprint" "Capacitor_THT:CP_Radial_D8.0mm_P3.50mm" (at 243.84 87.63 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 243.84 87.63 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "2f7318cf-0ade-4007-be3d-91ded831227a"))
+		(pin "2" (uuid "28ebce5c-6887-4d9d-8d35-9022f27b461f"))
+		(instances (project "esphome-klipper-envmon" (path "/6b1f3c4e-2d0a-4c55-9f0e-1a7c3e9b2d41" (reference "C1") (unit 1))))
+	)
+	(wire (pts (xy 226.06 93.98) (xy 231.14 93.98)) (stroke (width 0.1524) (type default)) (uuid "b5767e52-8296-45b4-867b-a7c92b27b956"))
+	(wire (pts (xy 238.76 93.98) (xy 243.84 93.98)) (stroke (width 0.1524) (type default)) (uuid "ab5ee3a5-0bd8-449b-b0e0-44cedea4ea3b"))
+	(wire (pts (xy 243.84 93.98) (xy 254 93.98)) (stroke (width 0.1524) (type default)) (uuid "9db67a74-21cb-494d-aaee-a3e8d57aaa36"))
+	(wire (pts (xy 243.84 91.44) (xy 243.84 93.98)) (stroke (width 0.1524) (type default)) (uuid "cc2aeefd-e8dc-4eab-aff9-fd34931a4f93"))
+	(wire (pts (xy 226.06 81.28) (xy 243.84 81.28)) (stroke (width 0.1524) (type default)) (uuid "691a4f4c-cad6-4fd4-b8e0-d167fc188e9a"))
+	(wire (pts (xy 243.84 81.28) (xy 248.92 81.28)) (stroke (width 0.1524) (type default)) (uuid "4b24d483-a180-47b3-850f-bbbfd7452924"))
+	(wire (pts (xy 243.84 81.28) (xy 243.84 83.82)) (stroke (width 0.1524) (type default)) (uuid "4b30ff59-54ce-4975-a66a-db08d91adcb1"))
+	(wire (pts (xy 248.92 81.28) (xy 248.92 88.9)) (stroke (width 0.1524) (type default)) (uuid "5a82222c-26b1-4588-91fc-7029d1e93405"))
+	(wire (pts (xy 248.92 88.9) (xy 254 88.9)) (stroke (width 0.1524) (type default)) (uuid "03fe7f37-90cb-41aa-bddd-a4cffe580b75"))
+	(junction (at 243.84 93.98) (diameter 0.9144) (color 0 0 0 0) (uuid "e0a45afe-3886-4da4-8978-20b3975e32b9"))
+	(junction (at 243.84 81.28) (diameter 0.9144) (color 0 0 0 0) (uuid "48cada88-b101-478b-bd99-e0390e435fab"))
+	(label "FAN_EXH" (at 245.11 93.98 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "cc3a6ece-7aae-4fd1-8ab2-bdc570fa2e0e"))
+	(text "J5 sleeve is the filtered return,\nnot GND. L1 + C1 turn the PWM into\nsmooth DC: run it at ~40 kHz and ramp\nthe duty (a step surges into C1)." (exclude_from_sim no) (at 222.25 114.3 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "ff6f1845-e7fc-4b42-b68e-70f824e571bd"))
 	(rectangle (start 15.24 129.54) (end 105.41 162.56) (stroke (width 0) (type dash)) (fill (type none)) (uuid "f214120d-483d-4cac-af1b-cfb02845148c"))
 	(text "LED bar: 24 V WS2811, 5 pixels" (exclude_from_sim no) (at 17.78 133.35 0) (effects (font (size 1.524 1.524) (bold yes)) (justify left bottom)) (uuid "3820e74b-149c-48e1-89fe-0af4677cf5d5"))
 	(symbol (lib_id "Device:R") (at 55.88 144.78 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
 		(uuid "cdeef4ce-6549-599f-96b4-a1c73dd2336f")
 		(property "Reference" "R5" (at 55.88 140.97 90) (effects (font (size 1.27 1.27))))
 		(property "Value" "33" (at 55.88 149.225 90) (effects (font (size 1.27 1.27))))
-		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P2.54mm_Vertical" (at 55.88 144.78 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder" (at 55.88 144.78 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(property "Datasheet" "" (at 55.88 144.78 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(pin "1" (uuid "3e15f16f-2c8c-4cbf-978c-0e175a8ea8fc"))
 		(pin "2" (uuid "1e0fa820-b6a9-425c-bdf1-4b514f1f9a5f"))
@@ -2902,7 +3531,7 @@
 		(uuid "edb242da-cb74-5dea-b559-63ff18338aa6")
 		(property "Reference" "R6" (at 160.02 139.7 0) (effects (font (size 1.27 1.27)) (justify left)))
 		(property "Value" "10k" (at 160.02 142.24 0) (effects (font (size 1.27 1.27)) (justify left)))
-		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P2.54mm_Vertical" (at 157.48 140.97 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder" (at 157.48 140.97 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(property "Datasheet" "" (at 157.48 140.97 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(pin "1" (uuid "edcf0b00-28a6-4572-823f-42d1760ff564"))
 		(pin "2" (uuid "8445f5cc-4b2a-494e-900b-03e172eef7ea"))

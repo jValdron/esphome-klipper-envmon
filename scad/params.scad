@@ -10,7 +10,7 @@ eps = 0.02;
 
 // --- board (from KiCad)
 pcb_holes = esphome_klipper_envmon_holes;      // [[x, y, drill, ref], ...]
-pcb_size = esphome_klipper_envmon_size;           // [80, 60]
+pcb_size = esphome_klipper_envmon_size;           // [100, 70]
 pcb_t = esphome_klipper_envmon_thickness;
 
 // --- enclosure
@@ -19,7 +19,7 @@ floor_t = 2;
 chamfer = 0.6;          // bottom edge, fights elephant foot
 pcb_clr = 1.25;         // board edge to inner wall; the DC-005 sits ~1 mm past its footprint, and hand-cut boards run oversize
 pcb_lift = 5;           // floor to board bottom: standoff height, room for THT leads + solder
-top_clr = 21;           // board top to lid underside; tallest part is a standing TO-220 (~19)
+top_clr = 23;           // board top to lid underside; tallest part is the L1 toroid, standing (~20.5)
 standoff_d = 7.5;       // board standoffs at the M3 holes (screw clearance through)
 
 // --- lid
@@ -41,10 +41,10 @@ screw_head_h = 2.0;     // counterbore depth: the head sits flush (button head ~
 
 // --- mounting: M3 heat-set inserts in floor bosses, pressed in from the inside,
 // so a screw from below (through a shelf, bracket...) pulls each insert against
-// the floor under it instead of out of its bore. Positions are a 70 x 32 rectangle
+// the floor under it instead of out of its bore. Positions are a 90 x 37 rectangle
 // clear of every through-hole pad on the board (>= 5.6 mm, centre to pad), so the
 // bosses can rise to just under the board.
-mount_xy = [[5, 12], [75, 12], [5, 44], [75, 44]];  // board frame
+mount_xy = [[5, 15], [95, 15], [5, 52], [95, 52]];  // board frame
 mount_boss_d = 7.5;
 mount_shoulder = 1.0;   // floor under the insert (5 layers): what the screw pulls against
 mount_board_gap = 0.4;  // boss top to board bottom
@@ -56,7 +56,7 @@ xh_open_clr = 0.3;
 dc_open_w = 10.5;       // DC-005 face 9 x 11 mm; wider so the plug's overmold reaches in
 dc_open_h = 12.8;      // +1: the jack can sit ~0.5 mm proud of the board (not fully seated)
 usb_open = [12.5, 7.0]; // USB-C plug overmold, rounded slot
-usb_z_above_pcb = 2.5 + 1.0 + 1.6; // header plastic + Super Mini PCB + half the receptacle
+usb_z_above_pcb = 8.5 + 2.5 + 1.0 + 1.6; // female header (socket) + header plastic + Super Mini PCB + half the receptacle
 usb_y = esphome_klipper_envmon_part("U1")[2][1]; // USB-C is on the Super Mini's centre line
 
 // --- front-wall labels

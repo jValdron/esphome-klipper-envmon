@@ -1,7 +1,7 @@
 // Enclosure lid — flat plate over the base. A lip drops inside the walls to
 // locate it; four posts come down onto the board at its mounting holes, with an
 // M3 heat-set insert in each tip for the screws coming up from under the base.
-// Vent slots over the LM2596 and the MOSFETs.
+// Vent slots over the buck modules and the exhaust filter coil.
 //
 // Axes: board frame (+X right / USB-C side, +Y back, front = -Y), z = 0 at
 // the lid's underside, which sits on the base's walls (assembly: z = base_h).
@@ -28,9 +28,9 @@ module envmon_lid_body() {
     }
 }
 
-// Slots over the LM2596 (U2) and the MOSFETs (Q1, Q2).
+// Slots over the bucks (U2, U3) and the exhaust filter coil (L1).
 module vents() {
-    for (r = ["U2", "Q1", "Q2"]) {
+    for (r = ["U2", "U3", "L1"]) {
         b = part_box(r);
         n = max(1, floor((b[1][0] - b[0][0] - 4) / vent_pitch));
         x0 = (b[0][0] + b[1][0]) / 2 - (n - 1) * vent_pitch / 2;
